@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moga | موجا</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial}body{margin:0;background:#0b0703;color:#fff;padding-bottom:78px}
+header{position:sticky;top:0;background:#140d05;padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #6b4a12;z-index:5}
+.logo{font-size:28px;font-weight:bold;color:#f5c542}.gold{color:#f5c542}
+.page{display:none;padding:14px}.page.active{display:block}
+.banner{background:linear-gradient(135deg,#3a2405,#b8860b);padding:20px;border-radius:18px;text-align:center;font-size:22px;font-weight:bold;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1c1206;border:1px solid #7a5514;border-radius:16px;padding:14px;text-align:center}
+.avatar{width:72px;height:72px;border-radius:50%;margin:auto;background:radial-gradient(circle,#ffe29a,#b8860b);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid #f5c542}
+button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:11px 18px;border-radius:25px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:13px;border-radius:25px;border:1px solid #7a5514;background:#1c1206;color:#fff;margin:8px 0}
+nav{position:fixed;bottom:0;right:0;left:0;background:#140d05;border-top:1px solid #6b4a12;display:flex;justify-content:space-around;padding:9px 0;z-index:9}
+nav div{text-align:center;font-size:13px;cursor:pointer;color:#ddd}nav .sel{color:#f5c542;font-weight:bold}
+.center{background:radial-gradient(circle,#ffe29a,#b8860b);width:56px;height:56px;border-radius:50%;margin-top:-28px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#000}
+.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;margin:18px 0}
+.mic .avatar{width:62px;height:62px;font-size:26px}.speaking{box-shadow:0 0 18px #7CFC00}
+.chat{background:#1c1206;border-radius:14px;padding:10px;margin:8px 0}
+.row{display:flex;justify-content:space-between;align-items:center;background:#1c1206;border:1px solid #5c400e;padding:14px;border-radius:14px;margin:9px 0}
+</style>
+</head>
+<body>
+<header><div class="logo">Moga 👑</div><div>🔍 🔔 &nbsp;🪙 12,450</div></header>
+
+<section id="home" class="page active">
+<div class="banner">👑 بطاقة VIP الذهبية<br><small>وناسة تجمعنا في موجا</small></div>
+<h3>🔥 غرف مباشرة</h3><div class="grid" id="rooms"></div>
+</section>
+
+<section id="discover" class="page"><h2>اكتشاف</h2>
+<div class="grid"><div class="card">🎤<h3>غناء</h3></div><div class="card">💬<h3>دردشة</h3></div><div class="card">🎮<h3>ألعاب</h3></div><div class="card">❤️<h3>تعارف</h3></div></div>
+<h3>🏆 الترتيب</h3><div class="row"><span>🥇 أبو فهد</span><b class="gold">Lv.58</b></div><div class="row"><span>🥈 نورة</span><b class="gold">Lv.52</b></div><div class="row"><span>🥉 سالم</span><b class="gold">Lv.49</b></div>
+</section>
+
+<section id="invite" class="page"><h2>إنشاء غرفة</h2>
+<input id="roomName" placeholder="اسم الغرفة"><input placeholder="وصف الغرفة">
+<button onclick="createRoom()">🎤 إنشاء ودخول الغرفة</button></section>
+
+<section id="messages" class="page"><h2>رسالة</h2>
+<div class="row"><span>👩 نورة<br><small>مساء الخير 🌹</small></span><b class="gold">3</b></div>
+<div class="row"><span>👨 سالم<br><small>ادخل الغرفة</small></span><b>أمس</b></div></section>
+
+<section id="me" class="page"><div style="text-align:center"><div class="avatar">👑</div><h2>أبو فهد ✔️</h2><p>ID: 728461905</p><p class="gold">مستوى الثراء Lv.58 | الجاذبية Lv.42</p></div>
+<div class="row"><span>👛 محفظتي</span><b class="gold">12,450 🪙</b></div>
+<div class="row" onclick="show('gifts')"><span>🎁 متجر الهدايا</span><span>‹</span></div>
+<div class="row"><span>🖼️ الإطارات والدخوليات</span><span>‹</span></div>
+<div class="row"><span>👨‍👩‍👧 العائلة</span><span>‹</span></div>
+<div class="row"><span>🏢 الوكالة</span><span>‹</span></div>
+<div class="row"><span>⚙️ الإعدادات</span><span>‹</span></div></section>
+
+<section id="room" class="page"><button onclick="show('home')">✕ خروج</button>
+<h2 id="title">☕ قهوة المساء</h2><div style="text-align:center"><div class="avatar speaking">👑</div><h3>المضيف</h3></div>
+<div class="mics" id="mics"></div><div id="chat"></div>
+<input id="msg" placeholder="اكتب رسالة..."><button onclick="send()">إرسال</button>
+<button onclick="show('gifts')">🎁 هدية</button></section>
+
+<section id="gifts" class="page"><h2>🎁 متجر الهدايا</h2><div class="grid" id="giftGrid"></div></section>
+
+<nav>
+<div class="sel" onclick="show('home',this)">🎉<br>حفلات</div>
+<div onclick="show('discover',this)">🧭<br>اكتشاف</div>
+<div onclick="show('invite',this)"><div class="center">🎤</div>دعوة</div>
+<div onclick="show('messages',this)">💬<br>رسالة</div>
+<div onclick="show('me',this)">👤<br>أنا</div>
+</nav>
+<script>
+let roomsData=[["قهوة المساء","☕",1200],["سهرة مصرية","🌙",980],["طرب أصيل","🎶",760],["ضحك ولعب","😂",540]];
+rooms.innerHTML=roomsData.map(r=>`<div class="card"><div class="avatar">${r[1]}</div><h3>${r[0]}</h3><p>👥 ${r[2]}</p><button onclick="enter('${r[0]}')">دخول</button></div>`).join('');
+mics.innerHTML=["نورة","خالد","ريم","سالم","دانة","عمر","",""].map((n,i)=>`<div class="mic"><div class="avatar ${i==0?'speaking':''}">${n?'🎤':'＋'}</div><small>${n||'فارغ'}</small></div>`).join('');
+let gifts=[["وردة ذهبية","🌹",100],["تاج ملكي","👑",500],["خاتم ألماس","💍",800],["سيارة رياضية","🏎️",1000],["قصر","🏰",2500],["طائرة خاصة","✈️",5000]];
+giftGrid.innerHTML=gifts.map(g=>`<div class="card"><div style="font-size:52px">${g[1]}</div><h3>${g[0]}</h3><p class="gold">🪙 ${g[2]}</p><button onclick="alert('تم إرسال ${g[0]} 🎁')">إرسال</button></div>`).join('');
+function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(el){document.querySelectorAll('nav div').forEach(d=>d.classList.remove('sel'));el.classList.add('sel')}window.scrollTo(0,0)}
+function enter(name){title.textContent=name;show('room')}
+function createRoom(){enter(roomName.value||'غرفتي')}
+function send(){if(msg.value){chat.innerHTML+=`<div class="chat"><b class="gold">أنا:</b> ${msg.value}</div>`;msg.value=''}}
+</script>
+</body>
+</html>
