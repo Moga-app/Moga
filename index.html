@@ -361,4 +361,108 @@ openSub('',`
 function personalInfo(){
 openSub('معلومات شخصية',`
 <div class="photoGrid">
-<div class="photoCell big" onclick="toast('صورة الغلاف')
+<div class="photoCell big" onclick="toast('صورة الغلاف')"><img src="${myAvatarSrc}"><span>صورة الغلاف</span></div>
+<div class="photoCell" onclick="toast('صور الحياة اليومية')"><img src="https://i.pravatar.cc/300?img=32"><span>صور الحياة اليومية</span></div>
+<div class="photoCell" onclick="toast('صور السفر')"><img src="https://i.pravatar.cc/300?img=45"><span>صور السفر</span></div>
+<div class="photoCell plusCell" onclick="addPhoto(this)">+</div>
+<div class="photoCell plusCell" onclick="addPhoto(this)">+</div>
+<div class="photoCell plusCell" onclick="addPhoto(this)">+</div></div>
+<p style="color:#bbb;margin-top:20px">ملف اساسي</p>
+<div class="editRow" onclick="editProfile()" style="cursor:pointer">
+<span style="font-size:24px">‹</span>
+<span style="flex:1"><b>${myName} ${new Date().getFullYear()-new Date(myBirth).getFullYear()}</b>
+<p style="color:#bbb">${myBio||'هذا الشخص كسول جدًا ولم يكتب أي شيء'}</p></span>
+<img class="av" style="width:66px;height:66px" src="${myAvatarSrc}"></div>`)}
+function addPhoto(el){let inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+inp.onchange=()=>{let r=new FileReader();r.onload=e=>{el.innerHTML='<img src="'+e.target.result+'">';el.classList.remove('plusCell');toast('تمت إضافة الصورة 📷')};r.readAsDataURL(inp.files[0])};inp.click()}
+function editProfile(){
+openSub('تحرير الملف الشخصي',`
+<div class="editRow"><span style="font-size:24px">‹</span>
+<img class="av" id="editAvatar" style="width:74px;height:74px;cursor:pointer" src="${myAvatarSrc}" onclick="changeAvatar()">
+<label>تغيير الصورة الرمزية</label></div>
+<div class="gifBanner" onclick="vipPage(5)">📢 بعد الترقية إلى VIP 5، يمكنك تكوين صورة GIF الرمزية &nbsp; ‹</div>
+<div class="editRow"><input id="nameInput" value="${myName}"><label>الاسم المستعار</label></div>
+<div class="editRow"><select id="genderInput">
+<option ${myGender=='شباب'?'selected':''}>شباب</option>
+<option ${myGender=='فتيات'?'selected':''}>فتيات</option></select><label>جنس</label></div>
+<div class="editRow"><input type="date" id="birthInput" value="${myBirth}"><label>عيد الميلاد</label></div>
+<div class="editRow"><input id="bioInput" value="${myBio}" placeholder="لم تملأ بعد"><label>السيرة الذاتية</label></div>
+<button onclick="saveProfile()">حفظ</button>`)}
+function changeAvatar(){let inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+inp.onchange=()=>{let r=new FileReader();r.onload=e=>{myAvatarSrc=e.target.result;document.getElementById('editAvatar').src=myAvatarSrc;document.getElementById('myAvatar').src=myAvatarSrc;drawSeats();toast('اتغيرت الصورة 📷')};r.readAsDataURL(inp.files[0])};inp.click()}
+function saveProfile(){
+myName=nameInput.value||myName;myGender=genderInput.value;myBirth=birthInput.value||myBirth;myBio=bioInput.value;
+myNameEl.textContent=myName;toast('تم حفظ الملف الشخصي ✅');myProfile()}
+function wallet(tab){
+let head=`<div class="wTabs"><span class="${tab=='diamond'?'on':''}" onclick="wallet('diamond')">الماس</span><span class="${tab=='gold'?'on':''}" onclick="wallet('gold')">عملة ذهبية</span></div>`;
+if(tab=='gold'){
+let pays=[["🐵 وكيل الشحن الرسمي Yolaa","أفضل خصم"],["G Pay &nbsp; Google Pay pro",""],["💳 Visa/Master Card",""],["↗️ FawryPay OTC",""],["↗️ FawryPay محفظة",""],["G Pay &nbsp; Google Pay",""]];
+openSub('محفظة',head+`
+<div class="balanceCard"><div style="display:flex;justify-content:space-between"><span>🪙 رصيد:</span><span class="pill" onclick="toast('سجل الشحن: آخر شحنة 100,000 🪙')">سجل الشحن</span></div>
+<div class="balanceNum">${balance.toLocaleString()}</div></div>
+<div class="banner" style="height:90px;margin:14px 0"><img src="https://images.unsplash.com/photo-1518895312742-9c2355c4a71e?w=900"><div style="font-size:17px">قم بإيداع 1 دولار واحصل على حزمة هدايا بقيمة 30 دولاراً 🎁</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span>طريقة الشحن</span><span class="pill">🇪🇬 📍</span></div>
+`+pays.map(p=>`<div class="row payRow" onclick="charge()">${p[1]?'<span class="hot">'+p[1]+'</span>':''}<span>${p[0]}</span></div>`).join(''));
+}else{
+let ex=[[121500,405000],[627750,2025000],[1275750,4050000],[6480000,20250000],[13162500,40500000]];
+openSub('محفظة',head+`
+<div class="balanceCard"><div style="display:flex;justify-content:space-between"><span>💎 رصيد:</span><span class="pill" onclick="toast('سجل الماس: آخر تحويل 36,780 💎')">سجل الماس</span></div>
+<div class="balanceNum">${diamonds.toLocaleString()}</div></div>
+<p style="color:#aaa">استبدل الماس بعملات ذهبية:</p>
+`+ex.map(x=>`<div class="row" onclick="exchange(${x[0]},${x[1]})"><span>🪙 ${x[0].toLocaleString()}</span><span class="pill">💎 ${x[1].toLocaleString()}</span></div>`).join(''));
+}}
+function charge(){balance+=100000;updateCoins();wallet('gold');toast('تم شحن 100,000 🪙 تجريبيا')}
+function exchange(coinsAmt,diaAmt){if(diamonds<diaAmt)return toast('الماس لا يكفي 💎');diamonds-=diaAmt;balance+=coinsAmt;updateCoins();wallet('diamond');toast('تم الاستبدال 🪙')}
+function levelPage(){openSub('مستوى المستخدم',`
+<div class="shield">🛡️</div>
+<div style="text-align:center"><img class="av" style="width:64px;height:64px" src="${myAvatarSrc}"><h3>${myName}</h3>
+<span class="lvBadge" style="background:#b45309">Lv.2 🛡️</span>
+<p><span class="pill">3124.4k/4320k</span></p>
+<div class="bar"><i style="width:72%"></i></div>
+<p>Lv.3 &nbsp; لا تزال بحاجة إلى 1195560 نقطة خبرة للترقية إلى المستوى التالي.</p></div>
+<div class="row" onclick="toast('حقق Lv.5 لتحصل على المكافأة 🎁')"><span>تحقيق المستوى <b style="color:#f6c945">lv.5</b> للحصول على المكافأة</span><span>ترقية الحساب ‹</span></div>
+<h3>حزمة المكافآت لكل مستوى</h3>
+<p style="color:#ddd">يمكنك الحصول عليه عند الترقية، ويمكنك الحصول عليه إذا قمت بتسجيل الدخول كل شهر.</p>
+<div class="g4">
+<div class="tile"><i>🪙</i><small>كونزات<br>x540,000</small></div>
+<div class="tile"><i>🆔</i><small>بطاقة ايدي<br>x5d</small></div>
+<div class="tile"><i>🏍️</i><small>Upgrade<br>x5d</small></div>
+<div class="tile"><i>⭕</i><small>Lv.5<br>x5d</small></div></div>
+<h3>أيقونات المستوى</h3>
+<div style="display:flex;gap:8px;overflow:auto">
+<span class="lvBadge" style="background:#b45309">Lv.1 🛡️</span>
+<span class="lvBadge" style="background:#3b82f6">Lv.10 🛡️</span>
+<span class="lvBadge" style="background:#a855f7">Lv.20 🛡️</span>
+<span class="lvBadge" style="background:#22c55e">Lv.30 🛡️</span>
+<span class="lvBadge" style="background:#f97316">Lv.40 🛡️</span></div>
+<p style="color:#aaa">⭐ Lv.1~9 &nbsp; ⭐ Lv.10~19 &nbsp; ⭐ Lv.20~29 &nbsp; ⭐ Lv.30~39</p>
+<h3>ميدالية الإنجاز 🏅</h3>
+<div class="row"><span>🏅 ميدالية أول هدية</span><b>تم</b></div>
+<div class="row"><span>🏅 ميدالية أول غرفة</span><b>تم</b></div>`)}
+function vipPage(n){let prices=[15,30,60,120,250,500];
+openSub('VIP',`
+<div class="wTabs" style="font-size:16px">${[1,2,3,4,5,6].map(i=>`<span class="${i==n?'on':''}" onclick="vipPage(${i})">VIP${i}</span>`).join('')}</div>
+<div style="text-align:center;background:radial-gradient(circle,#7c2d12,#1c0a02);border:1px solid #b8860b;border-radius:20px;padding:22px">
+<div style="font-size:105px">🐺</div><h1 style="color:#f6c945;margin:4px">VIP${n}</h1></div>
+<h3 style="text-align:center;color:#f6c945">المظهر النبيل ${6+n}/14</h3>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="tile"><i>💬</i><small>فقاعة الدردشة</small></div>
+<div class="tile"><i>⭕</i><small>إطار الصورة الشخصية الحصري</small></div>
+<div class="tile"><i>🏷️</i><small>لقب VIP</small></div>
+<div class="tile"><i>🚗</i><small>دخولية VIP</small></div>
+<div class="tile"><i>🎁</i><small>هدية VIP</small></div>
+<div class="tile"><i>👑</i><small>شارة VIP</small></div></div>
+<p style="color:#f6c945;text-align:center">يمكن ل VIP${n} الحصول على إجمالي ${(n*270000).toLocaleString()} عملات ذهبية إضافية عن طريق تسجيل الدخول لمدة 30 يوماً</p>
+<div style="display:flex;gap:12px;align-items:center"><b style="color:#f6c945">$${prices[n-1]}/30 days</b><button onclick="toast('تم شراء VIP${n} تجريبيا 👑')">اشراء</button></div>`)}
+function frames(){openSub('الإطارات والدخوليات 🖼️',['إطار التاج الذهبي 👑','دخولية السيارة الرياضية 🏎️','إطار الألماس 💎'].map(x=>`<div class="row" onclick="toast('تم تجهيز: ${x}')"><span>${x}</span><b>استخدام</b></div>`).join(''))}
+function profile(n,img){openSub(n,`<div style="text-align:center"><img class="av" src="https://i.pravatar.cc/150?img=${img}"><h3>${n} ✔️</h3><p style="color:#f6c945">الثراء Lv.50 | الجاذبية Lv.45</p></div><button onclick="privateChat('${n}',${img})">💬 مراسلة</button><button onclick="toast('تمت المتابعة ❤️')">❤️ متابعة</button>`)}
+function privateChat(n,img){img=img||47;openSub('دردشة خاصة',`
+<div class="pHead"><img src="https://i.pravatar.cc/150?img=${img}"><span><b>${n}</b><br><small style="color:#22c55e">● متصل الآن</small></span></div>
+<div id="pc"><div class="bubble them">أهلا بيك في موجا 🌹</div><div class="bubble them">عامل ايه؟</div></div>
+<div class="emojis">${["😂","❤️","🌹","👏","🔥","😍"].map(e=>`<span onclick="pm.value+='${e}'">${e}</span>`).join('')}</div>
+<div class="pBar"><input id="pm" placeholder="اكتب رسالة..."><button onclick="sendPrivate()">إرسال</button></div>`)}
+function sendPrivate(){if(!pm.value)return;pc.innerHTML+=`<div class="bubble mine">${pm.value}</div>`;pm.value='';scrollTo(0,99999);
+setTimeout(()=>{pc.innerHTML+=`<div class="bubble them">${["تمام الحمد لله 😍","ادخل الروم بسرعة 🎤","بعتلك هدية 🎁","😂😂😂"][Math.floor(Math.random()*4)]}</div>`;scrollTo(0,99999)},900)}
+function searchRoom(v){sr.innerHTML=R.filter(r=>r[0].includes(v)).map(r=>`<div class="row" onclick="enter('${r[0]}')"><span>🎤 ${r[0]}</span><b>دخول</b></div>`).join('')}
+function openSub(t,b){subTitle.textContent=t;subBody.innerHTML=b;show('sub')}
+</script></body></html>
