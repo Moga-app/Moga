@@ -6,6 +6,7 @@ header{position:sticky;top:0;z-index:9;background:rgba(20,12,3,.96);padding:10px
 .logo{font-size:22px;font-weight:900;color:#f6c945}
 .coin,.icon{background:#2a1a05;border:1px solid #b8860b;padding:6px 9px;border-radius:25px;cursor:pointer;font-size:14px}
 .page{display:none;padding:14px}.page.active{display:block}
+#sub{padding-top:78px}
 .banner{height:145px;border-radius:20px;overflow:hidden;position:relative;border:1px solid #b8860b}.banner img{width:100%;height:100%;object-fit:cover}
 .banner div{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:15px;font-size:23px;font-weight:900}
 .tabs{display:flex;gap:8px;overflow:auto;margin:12px 0}.tabs span{background:#211305;border:1px solid #7a5514;padding:8px 16px;border-radius:25px;white-space:nowrap;cursor:pointer}.tabs .on{background:linear-gradient(#ffe29a,#d4a017);color:#000;font-weight:bold}
@@ -95,9 +96,8 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 .recipient small{font-size:11px}
 .recipient.on{opacity:1;filter:none}
 .recipient.on img{border-color:#f6c945;box-shadow:0 0 0 3px #f6c945,0 0 18px #f6c945}
-/* الصفحة الشخصية */
 .coverWrap{position:relative;margin:-14px -14px 0}
-.coverWrap>img{width:100%;height:390px;object-fit:cover;display:block}
+.coverWrap>img{width:100%;height:390px;object-fit:cover;object-position:top center;display:block}
 .editSquare{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:12px;background:#0009;border:1px solid #fff8;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
 .photoCount{position:absolute;top:70px;left:14px;background:#0008;border-radius:18px;padding:5px 12px;direction:ltr}
 .cpBanner{margin:16px 0;background:linear-gradient(90deg,#7e22ce,#ec4899);border:2px solid #f6c945;border-radius:22px;padding:12px;display:flex;justify-content:space-between;align-items:center}
@@ -113,11 +113,39 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 .editRow label{color:#bbb;white-space:nowrap}
 .editRow input,.editRow select{width:55%;margin:0;padding:10px;text-align:left}
 .gifBanner{background:linear-gradient(90deg,#ffe29a,#d4a017);color:#000;border-radius:14px;padding:14px;font-weight:bold;cursor:pointer}
+.copyBox{cursor:pointer;background:#2a1a05;border:1px solid #b8860b;border-radius:8px;padding:2px 7px}
+/* تسجيل الدخول الأسبوعي */
+#checkin{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:70;display:none;align-items:center;justify-content:center;padding:14px}
+.checkCard{width:100%;max-width:430px;background:linear-gradient(180deg,#3a2405,#140d05);border:3px solid #f6c945;border-radius:26px;padding:18px;text-align:center;box-shadow:0 0 35px #b8860b;max-height:92dvh;overflow:auto}
+.checkCard h2{color:#f6c945;margin:6px 0}
+.dayGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0}
+.day{background:#2a2113;border:2px solid #6b4a12;border-radius:15px;padding:10px 2px;position:relative}
+.day i{font-size:39px;font-style:normal;display:block}
+.day small{font-size:12px}
+.day b{position:absolute;top:0;right:0;background:#f6c945;color:#000;border-radius:0 13px 0 11px;padding:2px 8px}
+.day.done{opacity:.75}.day.done:after{content:"✔";position:absolute;bottom:26px;right:0;left:0;color:#22c55e;font-size:23px;font-weight:900}
+.day.today{border-color:#ffe29a;box-shadow:0 0 16px #f6c945;background:#f6c94533}
+.day.wide{grid-column:span 4;display:flex;justify-content:space-around;align-items:center}
 </style></head><body>
 <div id="toast"></div>
 <div id="effect"><div class="bigEmoji" id="fxEmoji">🎁</div><div class="fxBanner" id="fxText"></div></div>
 <div id="mini" onclick="enter(currentRoom)"><img src="https://i.pravatar.cc/150?img=47"><span>🎤 الروم</span></div>
-<header id="topbar"><div class="logo">👑Moga</div><div><span class="icon" onclick="openSub('بحث 🔍','<input placeholder=ابحث_عن_غرفة oninput=searchRoom(this.value)><div id=sr></div>')">🔍</span> <span class="icon" onclick="openSub('الإشعارات 🔔','<div class=row><span>🎁 نورة بعتتلك وردة ذهبية</span></div>')">🔔</span> <span class="coin" onclick="wallet('gold')">🪙<b id="coins">1471940</b>＋</span></div></header>
+
+<div id="checkin"><div class="checkCard">
+<div style="font-size:64px">📅🎁</div>
+<h2>تسجيل الدخول هذا الأسبوع</h2>
+<p id="checkText"></p>
+<div class="dayGrid" id="dayGrid"></div>
+<button id="checkBtn" onclick="claimCheckin()">تسجيل الحضور</button>
+<div style="font-size:34px;cursor:pointer;margin-top:8px" onclick="closeCheckin()">✕</div>
+</div></div>
+
+<header id="topbar"><div class="logo">👑Moga</div><div>
+<span class="icon" onclick="openSub('بحث 🔍','<input placeholder=ابحث_عن_غرفة oninput=searchRoom(this.value)><div id=sr></div>')">🔍</span>
+<span class="icon" onclick="enter('غرفتي')" title="الروم">🎙️</span>
+<span class="icon" onclick="openCheckin()" title="تسجيل الدخول">📅✔️</span>
+<span class="icon" onclick="openSub('الإشعارات 🔔','<div class=row><span>🎁 نورة بعتتلك وردة ذهبية</span></div>')">🔔</span>
+<span class="coin" onclick="wallet('gold')">🪙<b id="coins">1471940</b>＋</span></div></header>
 
 <section id="home" class="page active"><div class="banner"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900"><div>بطاقة VIP الذهبية 👑<small style="font-size:14px">وناسة تجمعنا في موجا</small></div></div>
 <div class="tabs" id="tabs"></div><h3>🔥 غرف مباشرة</h3><div class="grid" id="rooms"></div></section>
@@ -140,7 +168,8 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 
 <section id="me" class="page">
 <div class="meHead"><img id="myAvatar" src="https://i.pravatar.cc/150?img=11" onclick="myProfile()">
-<div><h2 style="margin:2px"><span id="myNameEl">أبو فهد</span> 👑</h2><p style="margin:3px;color:#ddd">UID: 728461905 📋</p>
+<div><h2 style="margin:2px"><span id="myNameEl">أبو فهد</span> 👑</h2>
+<p style="margin:3px;color:#ddd">UID: 728461905 <span class="copyBox" onclick="copyUID()">📋</span></p>
 <span class="lvBadge" style="background:#b45309;cursor:pointer" onclick="levelPage()">Lv.2 🛡️</span>
 <span class="lvBadge" style="background:#a855f7">Lv.6 💜</span></div></div>
 <div class="stats">
@@ -212,6 +241,37 @@ let myName='أبو فهد',myAvatarSrc='https://i.pravatar.cc/150?img=11',myGend
 let MEMBERS=[["نورة",47],["سالم",33],["ليلى",44],["عمر",12],["سارة",26],["خالد",53],["ريم",31]];
 let selectedTo=new Set([0]);
 history.replaceState({page:'home'},'');
+function copyUID(){if(navigator.clipboard)navigator.clipboard.writeText('728461905');toast('تم نسخ UID: 728461905 📋')}
+/* تسجيل الدخول الأسبوعي */
+let REWARDS=[
+["🪙","x 500000",500000],["🪙","x 500000",500000],["🌙","x 3d",0],["🪙","x 500000",500000],
+["🪙","x 600000",600000],["🪙","x 500000",500000],["🪙","x 600000",600000]];
+function checkState(){
+let s=JSON.parse(localStorage.getItem('mogaCheck')||'{"day":0,"date":""}');
+let today=new Date().toDateString();
+if(s.date!=today&&s.day>=7)s.day=0;
+return s}
+function openCheckin(){
+let s=checkState(),today=new Date().toDateString(),claimedToday=s.date==today;
+checkText.textContent='لقد سجلت الحضور لمدة '+s.day+' يوم';
+dayGrid.innerHTML=REWARDS.map((r,i)=>{
+let cls=i<s.day?'done':(i==s.day&&!claimedToday?'today':'');
+let extra=i==5?'<div><i>🚙</i><small>x 1d</small></div>':'';
+let inner=i==6?`<b>7 مكافأة كبيرة</b><span><i>🪙</i><small>x 600000</small></span><span><i>⭕</i><small>x 3d</small></span><span><i>🏎️</i><small>x 3d</small></span>`
+:`<b>${i+1}</b>${extra}<i>${r[0]}</i><small>${r[1]}</small>`;
+return `<div class="day ${cls} ${i==6?'wide':''}">${inner}</div>`}).join('');
+checkBtn.textContent=claimedToday?'تم تسجيل الحضور ✔':'تسجيل الحضور';
+checkBtn.disabled=claimedToday;checkBtn.style.opacity=claimedToday?.55:1;
+document.getElementById('checkin').style.display='flex'}
+function closeCheckin(){document.getElementById('checkin').style.display='none'}
+function claimCheckin(){
+let s=checkState(),today=new Date().toDateString();
+if(s.date==today)return;
+let r=REWARDS[s.day];s.day++;s.date=today;
+localStorage.setItem('mogaCheck',JSON.stringify(s));
+if(r[2]){balance+=r[2];updateCoins()}
+openCheckin();toast('مكافأة اليوم '+s.day+': '+r[1]+' 🎁')}
+setTimeout(()=>{if(checkState().date!=new Date().toDateString())openCheckin()},700);
 let R=[["قهوة المساء","دردشة",1200,"photo-1495474472287-4d71bcdd2085"],["سهرة مصرية","غناء",980,"photo-1514525253161-7a46d19cd819"],["طرب أصيل","غناء",760,"photo-1511671782779-c97d3d27a1d4"],["ضحك ولعب","ألعاب",540,"photo-1529156069898-49953e39b3ac"],["تحدي الأغاني","ألعاب",620,"photo-1470225620780-dba8ba36b745"],["ليالي الخليج","غناء",890,"photo-1516450360452-9312f5e86fc7"],["سوالف آخر الليل","دردشة",430,"photo-1511632765486-a01980e01a18"],["مسابقة موجا","ألعاب",710,"photo-1511882150382-421056c89033"]];
 function roomCard(r){return `<div class="room" onclick="enter('${r[0]}')"><img src="https://images.unsplash.com/${r[3]}?w=600"><div><b>${r[0]}</b><p>👥 ${r[2]} 🔴 مباشر</p><button>دخول الغرفة</button></div></div>`}
 function drawRooms(f="الكل"){rooms.innerHTML=R.filter(r=>f=="الكل"||r[1]==f).map(roomCard).join('')}
@@ -309,6 +369,7 @@ if(n>=0&&n<pages.length)show(pages[n]);
 window.onpopstate=function(e){
 let open=document.querySelector('.sheet[style*="block"]');
 if(open){closeSheets();history.pushState({page:current},'');return}
+if(document.getElementById('checkin').style.display=='flex'){closeCheckin();history.pushState({page:current},'');return}
 if(current=='room'){history.pushState({page:'room'},'');askExit();return}
 goingBack=true;show((e.state&&e.state.page)||'home');goingBack=false};
 function askExit(){openSheet('exitSheet')}
@@ -323,7 +384,6 @@ function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.style.di
 function send(){if(msg.value){chat.innerHTML+=`<div class="chat"><b style="color:#f6c945">أنا:</b> ${msg.value}</div>`;msg.value='';closeSheets();chat.scrollTop=chat.scrollHeight}}
 function updateCoins(){coins.textContent=balance;coins2.textContent=balance.toLocaleString()+' 🪙 ›';coins3.textContent=balance}
 function play(n){let win=[0,0,100,300,1000][Math.floor(Math.random()*5)];balance+=win;updateCoins();toast(win?('🎉 كسبت '+win+' 🪙 في '+n):('حظ أوفر في '+n+' 🎮'))}
-/* الصفحة الشخصية */
 function myProfile(){
 let age=new Date().getFullYear()-new Date(myBirth).getFullYear();
 openSub('',`
@@ -335,7 +395,7 @@ openSub('',`
 <span style="color:#22c55e">●</span> <b style="font-size:23px;color:#f6c945">${myName}</b>
 <span class="lvBadge" style="background:#ec4899">${age} ${myGender=='فتيات'?'♀':'♂'}</span>
 <span class="lvBadge" style="background:#b45309">LV.2 🛡️</span> 🇪🇬
-<p>UID:728461905 📋</p>
+<p>UID:728461905 <span class="copyBox" onclick="copyUID()">📋</span></p>
 <span class="lvBadge" style="background:#d4a017;color:#000">New ⭐</span>
 <span class="lvBadge" style="background:#2563eb">العملاقة 💎</span><br><br>
 <span class="lvBadge" style="background:#3b82f6">مجموعة العضوية 03</span>
