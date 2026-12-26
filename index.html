@@ -2,9 +2,9 @@
 <style>
 *{box-sizing:border-box;font-family:Tahoma}body{margin:0;background:#090503;color:#fff;padding-bottom:130px}
 body.inRoom{padding:0;overflow:hidden}
-header{position:sticky;top:0;z-index:9;background:rgba(20,12,3,.96);padding:10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #8a6414;white-space:nowrap}
-.logo{font-size:22px;font-weight:900;color:#f6c945}
-.coin,.icon{background:#2a1a05;border:1px solid #b8860b;padding:6px 9px;border-radius:25px;cursor:pointer;font-size:14px}
+header{position:sticky;top:0;z-index:9;background:rgba(20,12,3,.96);padding:8px 6px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #8a6414;white-space:nowrap}
+.logo{font-size:18px;font-weight:900;color:#f6c945}
+.coin,.icon{background:#2a1a05;border:1px solid #b8860b;padding:4px 6px;border-radius:25px;cursor:pointer;font-size:12px}
 .page{display:none;padding:14px}.page.active{display:block}
 #sub{padding-top:78px}
 .banner{height:145px;border-radius:20px;overflow:hidden;position:relative;border:1px solid #b8860b}.banner img{width:100%;height:100%;object-fit:cover}
@@ -114,43 +114,38 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 .editRow input,.editRow select{width:55%;margin:0;padding:10px;text-align:left}
 .gifBanner{background:linear-gradient(90deg,#ffe29a,#d4a017);color:#000;border-radius:14px;padding:14px;font-weight:bold;cursor:pointer}
 .copyBox{cursor:pointer;background:#2a1a05;border:1px solid #b8860b;border-radius:8px;padding:2px 7px}
-/* تسجيل الدخول الأسبوعي */
 #checkin{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:70;display:none;align-items:center;justify-content:center;padding:14px}
-.checkCard{width:100%;max-width:430px;background:linear-gradient(180deg,#3a2405,#140d05);border:3px solid #f6c945;border-radius:26px;padding:18px;text-align:center;box-shadow:0 0 35px #b8860b;max-height:92dvh;overflow:auto}
-.checkCard h2{color:#f6c945;margin:6px 0}
+.checkCard{width:100%;max-width:360px;background:linear-gradient(180deg,#3a2405,#140d05);border:3px solid #f6c945;border-radius:26px;padding:12px;text-align:center;box-shadow:0 0 35px #b8860b;max-height:92dvh;overflow:auto}
+.checkCard h2{color:#f6c945;margin:6px 0;font-size:20px}
 .dayGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0}
-.day{background:#2a2113;border:2px solid #6b4a12;border-radius:15px;padding:10px 2px;position:relative}
-.day i{font-size:39px;font-style:normal;display:block}
-.day small{font-size:12px}
-.day b{position:absolute;top:0;right:0;background:#f6c945;color:#000;border-radius:0 13px 0 11px;padding:2px 8px}
-.day.done{opacity:.75}.day.done:after{content:"✔";position:absolute;bottom:26px;right:0;left:0;color:#22c55e;font-size:23px;font-weight:900}
+.day{background:#2a2113;border:2px solid #6b4a12;border-radius:15px;padding:8px 2px;position:relative}
+.day i{font-size:30px;font-style:normal;display:block}
+.day small{font-size:11px}
+.day b{position:absolute;top:0;right:0;background:#f6c945;color:#000;border-radius:0 13px 0 11px;padding:2px 8px;font-size:12px}
+.day.done{opacity:.75}.day.done:after{content:"✔";position:absolute;bottom:22px;right:0;left:0;color:#22c55e;font-size:20px;font-weight:900}
 .day.today{border-color:#ffe29a;box-shadow:0 0 16px #f6c945;background:#f6c94533}
-.day.wide{grid-column:span 4;display:flex;justify-content:space-around;align-items:center}
+.day.wide{grid-column:span 4;display:flex;justify-content:space-around;align-items:center;padding-top:30px}
 </style></head><body>
 <div id="toast"></div>
 <div id="effect"><div class="bigEmoji" id="fxEmoji">🎁</div><div class="fxBanner" id="fxText"></div></div>
 <div id="mini" onclick="enter(currentRoom)"><img src="https://i.pravatar.cc/150?img=47"><span>🎤 الروم</span></div>
-
 <div id="checkin"><div class="checkCard">
-<div style="font-size:64px">📅🎁</div>
+<div style="font-size:44px">📅🎁</div>
 <h2>تسجيل الدخول هذا الأسبوع</h2>
 <p id="checkText"></p>
 <div class="dayGrid" id="dayGrid"></div>
 <button id="checkBtn" onclick="claimCheckin()">تسجيل الحضور</button>
-<div style="font-size:34px;cursor:pointer;margin-top:8px" onclick="closeCheckin()">✕</div>
+<div style="font-size:28px;cursor:pointer;margin-top:8px" onclick="closeCheckin()">✕</div>
 </div></div>
-
 <header id="topbar"><div class="logo">👑Moga</div><div>
 <span class="icon" onclick="openSub('بحث 🔍','<input placeholder=ابحث_عن_غرفة oninput=searchRoom(this.value)><div id=sr></div>')">🔍</span>
 <span class="icon" onclick="enter('غرفتي')" title="الروم">🎙️</span>
 <span class="icon" onclick="openCheckin()" title="تسجيل الدخول">📅✔️</span>
 <span class="icon" onclick="openSub('الإشعارات 🔔','<div class=row><span>🎁 نورة بعتتلك وردة ذهبية</span></div>')">🔔</span>
 <span class="coin" onclick="wallet('gold')">🪙<b id="coins">1471940</b>＋</span></div></header>
-
 <section id="home" class="page active"><div class="banner"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900"><div>بطاقة VIP الذهبية 👑<small style="font-size:14px">وناسة تجمعنا في موجا</small></div></div>
 <div class="tabs" id="tabs"></div><h3>🔥 غرف مباشرة</h3><div class="grid" id="rooms"></div></section>
 <section id="discover" class="page"><h2>اكتشاف</h2><div class="grid" id="cats"></div><h3>🏆 ترتيب اليوم</h3><div id="rank"></div></section>
-
 <section id="invite" class="page">
 <div class="tabs"><span class="on">أنا</span><span onclick="show('home')">حفلات</span><span onclick="toast('الأنشطة قريبا 🎉')">الأنشطة 🔴</span></div>
 <h3>غرفتي</h3>
@@ -163,9 +158,7 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 <div class="myRoom" onclick="enter('مرحباً بالأصدقاء المحترمين')"><img class="coverImg" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500">
 <div style="flex:1"><b>مرحباً بالأصدقاء المحترمين 🇪🇬</b><p>MSTER</p><small>🎙️ 0 &nbsp; <span class="lvBadge" style="background:#60a5fa">مجموعة العضوية 03</span></small></div></div>
 </section>
-
 <section id="messages" class="page"><h2>قائمة الرسائل</h2><div id="msgs"></div></section>
-
 <section id="me" class="page">
 <div class="meHead"><img id="myAvatar" src="https://i.pravatar.cc/150?img=11" onclick="myProfile()">
 <div><h2 style="margin:2px"><span id="myNameEl">أبو فهد</span> 👑</h2>
@@ -190,7 +183,6 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 <div class="row" onclick="openSub('الوكالة 🏢','<div class=row><span>💰 أرباح الشهر</span><b>8,400 💎</b></div><button onclick=toast(تم_طلب_السحب)>سحب</button>')"><span>🏢 الوكالة</span></div>
 <div class="row" onclick="openSub('الإعدادات ⚙️','<div class=row onclick=toast(الإشعارات_مفعلة)><span>🔔 الإشعارات</span><span>مفعلة</span></div>')"><span>⚙️ الإعدادات</span></div>
 </div></section>
-
 <section id="room" class="page">
 <div class="roomTop"><div style="display:flex;gap:7px">
 <div class="circleBtn" onclick="askExit()">✕</div>
@@ -204,15 +196,12 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 <div class="chat"><b style="color:#f6c945">J E.E</b> دخل الغرفة 👋</div></div>
 <div class="roomBar"><div onclick="openSheet('textSheet')">💬</div><div class="big" onclick="openGifts()">🎁</div><div onclick="openSheet('gameSheet')">🎮</div><div onclick="openSheet('msgSheet')">✉️<span class="badge">13</span></div><div onclick="openSheet('toolSheet')">⊞</div></div>
 </section>
-
 <section id="sub" class="page"><button style="width:auto" onclick="history.back()">‹ رجوع</button><h2 id="subTitle"></h2><div id="subBody"></div></section>
-
 <div class="sheet" id="exitSheet"><h3 style="text-align:center">تخرج من الغرفة؟</h3>
 <button onclick="closeRoom()">✕ إغلاق الغرفة</button>
 <button onclick="minimizeRoom()">⌄ تصغير الغرفة</button>
 <button style="background:#333;color:#fff" onclick="closeSheets()">إلغاء، أكمل في الروم</button></div>
 <div class="sheet" id="textSheet"><span class="close" onclick="closeSheets()">✕</span><h3>💬 اكتب رسالة</h3><div class="emojis" id="emojis"></div><input id="msg" placeholder="اكتب هنا..."><button onclick="send()">إرسال</button></div>
-
 <div class="sheet" id="giftSheet"><span class="close" onclick="closeSheets()">✕</span>
 <div style="display:flex;align-items:center;gap:10px"><span class="allBtn" id="allBtn" onclick="toggleAll()">All</span><div id="recipients"></div></div>
 <div class="tabs" id="giftTabs"></div>
@@ -222,27 +211,26 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 <span style="display:flex;gap:8px;align-items:center">
 <span class="qtyBox" id="qtyBox" onclick="toggleQty()">1 ▲</span>
 <button onclick="presentGift()">تقديم</button></span></div></div>
-
 <div class="sheet" id="gameSheet"><span class="close" onclick="closeSheets()">✕</span><h3>🎮 Game Ranking 🏆</h3><div class="tabs"><span class="on">All</span><span>Greedy</span><span>Slots</span><span>TeenPatti</span></div><div class="g4" id="gameGrid"></div></div>
 <div class="sheet" id="msgSheet"><span class="close" onclick="closeSheets()">✕</span><h3>قائمة الرسائل</h3><div id="roomMsgs"></div></div>
 <div class="sheet" id="toolSheet"><span class="close" onclick="closeSheets()">✕</span><h3>الأدوات الأساسية</h3><div class="g4" id="tools"></div></div>
-
 <nav id="bottom">
 <div class="sel" onclick="show('home',this)"><span class="nic">🎉</span><br>حفلات</div>
 <div onclick="show('discover',this)"><span class="nic">🧭</span><br>اكتشاف</div>
 <div onclick="show('invite',this)"><span class="nic">🎤</span><br>دعوة</div>
 <div onclick="show('messages',this)"><span class="nic">💬</span><br>رسالة</div>
 <div onclick="show('me',this)"><span class="nic">👤</span><br>أنا</div></nav>
-
 <script>
 let balance=1471940,diamonds=36780,last='home',seated=0,muted=false,bg=0,currentRoom='مرحباً',current='home',goingBack=false;
 let selectedGift=null,giftQty=1,bagCount=17,giftTab='هدايا';
-let myName='أبو فهد',myAvatarSrc='https://i.pravatar.cc/150?img=11',myGender='شباب',myBirth='2001-01-01',myBio='';
+let savedProfile=JSON.parse(localStorage.getItem('mogaProfile')||'{}');
+let myName=savedProfile.name||'أبو فهد',myAvatarSrc=savedProfile.avatar||'https://i.pravatar.cc/150?img=11',myGender=savedProfile.gender||'شباب',myBirth=savedProfile.birth||'2001-01-01',myBio=savedProfile.bio||'';
+function persistProfile(){localStorage.setItem('mogaProfile',JSON.stringify({name:myName,avatar:myAvatarSrc,gender:myGender,birth:myBirth,bio:myBio}))}
+myNameEl.textContent=myName;myAvatar.src=myAvatarSrc;
 let MEMBERS=[["نورة",47],["سالم",33],["ليلى",44],["عمر",12],["سارة",26],["خالد",53],["ريم",31]];
 let selectedTo=new Set([0]);
 history.replaceState({page:'home'},'');
 function copyUID(){if(navigator.clipboard)navigator.clipboard.writeText('728461905');toast('تم نسخ UID: 728461905 📋')}
-/* تسجيل الدخول الأسبوعي */
 let REWARDS=[
 ["🪙","x 500000",500000],["🪙","x 500000",500000],["🌙","x 3d",0],["🪙","x 500000",500000],
 ["🪙","x 600000",600000],["🪙","x 500000",500000],["🪙","x 600000",600000]];
@@ -449,9 +437,9 @@ openSub('تحرير الملف الشخصي',`
 <div class="editRow"><input id="bioInput" value="${myBio}" placeholder="لم تملأ بعد"><label>السيرة الذاتية</label></div>
 <button onclick="saveProfile()">حفظ</button>`)}
 function changeAvatar(){let inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-inp.onchange=()=>{let r=new FileReader();r.onload=e=>{myAvatarSrc=e.target.result;document.getElementById('editAvatar').src=myAvatarSrc;document.getElementById('myAvatar').src=myAvatarSrc;drawSeats();toast('اتغيرت الصورة 📷')};r.readAsDataURL(inp.files[0])};inp.click()}
+inp.onchange=()=>{let r=new FileReader();r.onload=e=>{myAvatarSrc=e.target.result;persistProfile();document.getElementById('editAvatar').src=myAvatarSrc;document.getElementById('myAvatar').src=myAvatarSrc;drawSeats();toast('اتغيرت الصورة 📷')};r.readAsDataURL(inp.files[0])};inp.click()}
 function saveProfile(){
-myName=nameInput.value||myName;myGender=genderInput.value;myBirth=birthInput.value||myBirth;myBio=bioInput.value;
+myName=nameInput.value||myName;myGender=genderInput.value;myBirth=birthInput.value||myBirth;myBio=bioInput.value;persistProfile();
 myNameEl.textContent=myName;toast('تم حفظ الملف الشخصي ✅');myProfile()}
 function wallet(tab){
 let head=`<div class="wTabs"><span class="${tab=='diamond'?'on':''}" onclick="wallet('diamond')">الماس</span><span class="${tab=='gold'?'on':''}" onclick="wallet('gold')">عملة ذهبية</span></div>`;
