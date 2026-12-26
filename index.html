@@ -18,7 +18,7 @@ nav div{text-align:center;font-size:13px;color:#ddd;cursor:pointer;width:20%}
 nav .sel{color:#f6c945;font-weight:bold}
 .nic{display:inline-flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;font-size:24px;transition:.25s}
 nav .sel .nic{background:radial-gradient(circle,#fff0b3,#d4a017);transform:translateY(-16px) scale(1.18);box-shadow:0 0 20px #d4a017}
-input{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514;background:#1c1206;color:#fff;margin:8px 0}
+input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514;background:#1c1206;color:#fff;margin:8px 0}
 .chat{background:rgba(0,0,0,.5);border:1px solid #5c400e;padding:9px 12px;border-radius:14px;margin:7px 0}
 .gift{background:radial-gradient(circle at top,#3a2405,#140d05);border:1px solid #8a6414;border-radius:18px;padding:16px;text-align:center;cursor:pointer}.gift i{font-size:56px;font-style:normal}
 #toast{position:fixed;top:75px;right:15px;left:15px;background:linear-gradient(#ffe29a,#d4a017);color:#000;text-align:center;padding:14px;border-radius:16px;font-weight:bold;display:none;z-index:99}
@@ -43,8 +43,8 @@ input{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514;backgr
 .tile i{font-size:40px;font-style:normal;display:block;height:48px}
 .tile small{font-size:12px;line-height:1.35;display:block}
 .tile.sel{border-color:#f6c945;background:#f6c94533}
-#giftSheet{height:78dvh;overflow:hidden}
-#giftGrid{height:40dvh;overflow-y:auto;align-content:start;padding-bottom:6px}
+#giftSheet{height:82dvh;overflow:hidden;padding-bottom:22px}
+#giftGrid{height:35dvh;overflow-y:auto;align-content:start;padding-bottom:6px}
 .tool{cursor:pointer;font-size:12px}.tool div{width:56px;height:56px;margin:auto;border-radius:50%;background:#ffffff18;display:flex;align-items:center;justify-content:center;font-size:25px}
 .emojis{font-size:29px;display:flex;gap:12px;overflow:auto;padding:8px 0}.emojis span{cursor:pointer}
 .pHead{display:flex;align-items:center;gap:11px;background:#1c1206;border:1px solid #6b4a12;padding:11px;border-radius:16px}
@@ -69,7 +69,7 @@ input{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514;backgr
 .myRoom{display:flex;gap:12px;background:#211305;border:1px solid #6b4a12;border-radius:18px;padding:10px;cursor:pointer;align-items:center}
 .myRoom img.coverImg{width:118px;height:92px;border-radius:14px;object-fit:cover}
 .meHead{display:flex;gap:13px;align-items:center}
-.meHead img{width:86px;height:86px;border-radius:50%;border:4px solid #f6c945;object-fit:cover;box-shadow:0 0 18px #b8860b}
+.meHead img{width:86px;height:86px;border-radius:50%;border:4px solid #f6c945;object-fit:cover;box-shadow:0 0 18px #b8860b;cursor:pointer}
 .stats{display:flex;justify-content:space-around;text-align:center;margin:16px 0}
 .stats b{font-size:19px;display:block}.stats small{color:#ccc}
 .walletBanner{background:linear-gradient(135deg,#7c2d12,#d97706);border:1px solid #f6c945;border-radius:20px;padding:17px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
@@ -81,13 +81,12 @@ input{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514;backgr
 #effect .fxBanner{background:linear-gradient(90deg,#7c2d12,#f43f5e,#d97706);border:2px solid #ffe29a;border-radius:30px;padding:11px 22px;font-weight:bold;animation:slideIn .5s ease;text-align:center}
 @keyframes pop{0%{transform:scale(.2) rotate(-14deg);opacity:0}35%{transform:scale(1.25) rotate(6deg);opacity:1}65%{transform:scale(1)}100%{transform:scale(1.05) translateY(-45px);opacity:0}}
 @keyframes slideIn{from{transform:translateX(110%)}to{transform:translateX(0)}}
-.presentBar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:9px}
+.presentBar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:9px}
 .presentBar button{width:110px;margin:0}
 .qtyBox{background:#2a1a05;border:2px solid #f6c945;color:#fff;border-radius:25px;padding:11px 18px;font-weight:bold;cursor:pointer;white-space:nowrap}
-#qtyMenu{position:absolute;bottom:86px;left:16px;background:#241605;border:2px solid #f6c945;border-radius:16px;display:none;z-index:35;overflow:hidden;min-width:110px}
+#qtyMenu{position:absolute;bottom:96px;left:16px;background:#241605;border:2px solid #f6c945;border-radius:16px;display:none;z-index:35;overflow:hidden;min-width:110px}
 #qtyMenu div{padding:13px 20px;text-align:center;cursor:pointer;font-weight:bold;border-bottom:1px solid #6b4a12}
 #qtyMenu div.on{background:linear-gradient(#ffe29a,#d4a017);color:#000}
-/* اختيار المستلم */
 #recipients{display:flex;gap:10px;overflow-x:auto;align-items:center;padding:4px 2px;flex:1}
 .allBtn{background:#333;color:#aaa;border:2px solid #555;border-radius:25px;padding:9px 18px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .allBtn.on{background:linear-gradient(#ffe29a,#d4a017);color:#000;border-color:#ffe29a;box-shadow:0 0 14px #d4a017}
@@ -96,6 +95,24 @@ input{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514;backgr
 .recipient small{font-size:11px}
 .recipient.on{opacity:1;filter:none}
 .recipient.on img{border-color:#f6c945;box-shadow:0 0 0 3px #f6c945,0 0 18px #f6c945}
+/* الصفحة الشخصية */
+.coverWrap{position:relative;margin:-14px -14px 0}
+.coverWrap>img{width:100%;height:390px;object-fit:cover;display:block}
+.editSquare{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:12px;background:#0009;border:1px solid #fff8;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
+.photoCount{position:absolute;top:70px;left:14px;background:#0008;border-radius:18px;padding:5px 12px;direction:ltr}
+.cpBanner{margin:16px 0;background:linear-gradient(90deg,#7e22ce,#ec4899);border:2px solid #f6c945;border-radius:22px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.cpBanner img{width:72px;height:72px;border-radius:50%;border:4px solid #f6c945;object-fit:cover}
+.statBox{background:#ffffff14;border:1px solid #ffffff33;border-radius:18px;padding:16px 4px}
+.photoGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.photoCell{position:relative;border-radius:16px;overflow:hidden;background:#2a2113;height:150px;cursor:pointer}
+.photoCell.big{grid-column:span 2;grid-row:span 2;height:310px}
+.photoCell img{width:100%;height:100%;object-fit:cover}
+.photoCell span{position:absolute;bottom:0;right:0;background:#f6c945;color:#000;font-size:13px;font-weight:bold;padding:5px 10px;border-radius:12px 0 0 0}
+.plusCell{display:flex;align-items:center;justify-content:center;font-size:44px;color:#888}
+.editRow{display:flex;justify-content:space-between;align-items:center;background:#241a0d;border-radius:16px;padding:16px;margin:12px 0;gap:10px}
+.editRow label{color:#bbb;white-space:nowrap}
+.editRow input,.editRow select{width:55%;margin:0;padding:10px;text-align:left}
+.gifBanner{background:linear-gradient(90deg,#ffe29a,#d4a017);color:#000;border-radius:14px;padding:14px;font-weight:bold;cursor:pointer}
 </style></head><body>
 <div id="toast"></div>
 <div id="effect"><div class="bigEmoji" id="fxEmoji">🎁</div><div class="fxBanner" id="fxText"></div></div>
@@ -122,8 +139,8 @@ input{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514;backgr
 <section id="messages" class="page"><h2>قائمة الرسائل</h2><div id="msgs"></div></section>
 
 <section id="me" class="page">
-<div class="meHead"><img src="https://i.pravatar.cc/150?img=11">
-<div><h2 style="margin:2px">أبو فهد 👑</h2><p style="margin:3px;color:#ddd">UID: 728461905 📋</p>
+<div class="meHead"><img id="myAvatar" src="https://i.pravatar.cc/150?img=11" onclick="myProfile()">
+<div><h2 style="margin:2px"><span id="myNameEl">أبو فهد</span> 👑</h2><p style="margin:3px;color:#ddd">UID: 728461905 📋</p>
 <span class="lvBadge" style="background:#b45309;cursor:pointer" onclick="levelPage()">Lv.2 🛡️</span>
 <span class="lvBadge" style="background:#a855f7">Lv.6 💜</span></div></div>
 <div class="stats">
@@ -191,6 +208,7 @@ input{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514;backgr
 <script>
 let balance=1471940,diamonds=36780,last='home',seated=0,muted=false,bg=0,currentRoom='مرحباً',current='home',goingBack=false;
 let selectedGift=null,giftQty=1,bagCount=17,giftTab='هدايا';
+let myName='أبو فهد',myAvatarSrc='https://i.pravatar.cc/150?img=11',myGender='شباب',myBirth='2001-01-01',myBio='';
 let MEMBERS=[["نورة",47],["سالم",33],["ليلى",44],["عمر",12],["سارة",26],["خالد",53],["ريم",31]];
 let selectedTo=new Set([0]);
 history.replaceState({page:'home'},'');
@@ -208,7 +226,7 @@ msgs.innerHTML=M.map(msgRow).join('');roomMsgs.innerHTML=M.map(msgRow).join('');
 function drawSeats(){let labels=["مقدم الحدث","No.2","No.3","No.4","No.5","No.6","No.7","No.8"];
 seats.innerHTML=labels.map((l,i)=>{
 if(i==0)return `<div><div class="seat speaking" onclick="profile('نورة',47)"><img src="https://i.pravatar.cc/150?img=47"></div>${l}<br>💗 0</div>`;
-if(seated==i)return `<div><div class="seat" onclick="seated=0;drawSeats()"><img src="https://i.pravatar.cc/150?img=11"></div>أنا ${muted?'🔇':'🎤'}<br>💗 0</div>`;
+if(seated==i)return `<div><div class="seat" onclick="seated=0;drawSeats()"><img src="${myAvatarSrc}"></div>أنا ${muted?'🔇':'🎤'}<br>💗 0</div>`;
 let m=MEMBERS[i];
 if(m)return `<div><div class="seat" onclick="profile('${m[0]}',${m[1]})"><img src="https://i.pravatar.cc/150?img=${m[1]}"></div>${m[0]}<br>💗 0</div>`;
 return `<div><div class="seat" onclick="seated=${i};drawSeats();toast('قعدت على الكرسي 🎤')">🛋️</div>${l}<br>💗 0</div>`}).join('')}
@@ -253,10 +271,10 @@ let total=selectedGift.price*giftQty*selectedTo.size;
 if(selectedGift.price==0){if(bagCount<giftQty*selectedTo.size)return toast('اللي في الحقيبة لا يكفي 🎒');bagCount-=giftQty*selectedTo.size}
 else{if(balance<total)return toast('عملاتك لا تكفي، اشحن 🪙');balance-=total;updateCoins()}
 closeSheets();
-chat.innerHTML+=`<div class="chat">🎁 <b style="color:#f6c945">أبو فهد</b> أرسل ${selectedGift.emoji} ${selectedGift.name} x${giftQty} إلى ${names}</div>`;
+chat.innerHTML+=`<div class="chat">🎁 <b style="color:#f6c945">${myName}</b> أرسل ${selectedGift.emoji} ${selectedGift.name} x${giftQty} إلى ${names}</div>`;
 chat.scrollTop=chat.scrollHeight;
 fxEmoji.textContent=selectedGift.emoji;
-fxText.textContent=`أبو فهد أرسل ${selectedGift.name} x${giftQty} إلى ${names} 🎁`;
+fxText.textContent=`${myName} أرسل ${selectedGift.name} x${giftQty} إلى ${names} 🎁`;
 let fx=document.getElementById('effect');fx.style.display='flex';
 fxEmoji.style.animation='none';void fxEmoji.offsetWidth;fxEmoji.style.animation='';
 setTimeout(()=>fx.style.display='none',1900)}
@@ -271,7 +289,6 @@ let idx={home:0,discover:1,invite:2,messages:3,me:4}[id];
 if(idx!==undefined){document.querySelectorAll('nav>div').forEach((d,i)=>d.classList.toggle('sel',i==idx))}
 if(!goingBack)history.pushState({page:id},'');
 scrollTo(0,0)}
-/* السحب شمال ويمين */
 let touchX=null,touchY=null;
 document.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{
@@ -306,76 +323,42 @@ function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.style.di
 function send(){if(msg.value){chat.innerHTML+=`<div class="chat"><b style="color:#f6c945">أنا:</b> ${msg.value}</div>`;msg.value='';closeSheets();chat.scrollTop=chat.scrollHeight}}
 function updateCoins(){coins.textContent=balance;coins2.textContent=balance.toLocaleString()+' 🪙 ›';coins3.textContent=balance}
 function play(n){let win=[0,0,100,300,1000][Math.floor(Math.random()*5)];balance+=win;updateCoins();toast(win?('🎉 كسبت '+win+' 🪙 في '+n):('حظ أوفر في '+n+' 🎮'))}
-function wallet(tab){
-let head=`<div class="wTabs"><span class="${tab=='diamond'?'on':''}" onclick="wallet('diamond')">الماس</span><span class="${tab=='gold'?'on':''}" onclick="wallet('gold')">عملة ذهبية</span></div>`;
-if(tab=='gold'){
-let pays=[["🐵 وكيل الشحن الرسمي Yolaa","أفضل خصم"],["G Pay &nbsp; Google Pay pro",""],["💳 Visa/Master Card",""],["↗️ FawryPay OTC",""],["↗️ FawryPay محفظة",""],["G Pay &nbsp; Google Pay",""]];
-openSub('محفظة',head+`
-<div class="balanceCard"><div style="display:flex;justify-content:space-between"><span>🪙 رصيد:</span><span class="pill" onclick="toast('سجل الشحن: آخر شحنة 100,000 🪙')">سجل الشحن</span></div>
-<div class="balanceNum">${balance.toLocaleString()}</div></div>
-<div class="banner" style="height:90px;margin:14px 0"><img src="https://images.unsplash.com/photo-1518895312742-9c2355c4a71e?w=900"><div style="font-size:17px">قم بإيداع 1 دولار واحصل على حزمة هدايا بقيمة 30 دولاراً 🎁</div></div>
-<div style="display:flex;justify-content:space-between;align-items:center"><span>طريقة الشحن</span><span class="pill">🇪🇬 📍</span></div>
-`+pays.map(p=>`<div class="row payRow" onclick="charge()">${p[1]?'<span class="hot">'+p[1]+'</span>':''}<span>${p[0]}</span></div>`).join(''));
-}else{
-let ex=[[121500,405000],[627750,2025000],[1275750,4050000],[6480000,20250000],[13162500,40500000]];
-openSub('محفظة',head+`
-<div class="balanceCard"><div style="display:flex;justify-content:space-between"><span>💎 رصيد:</span><span class="pill" onclick="toast('سجل الماس: آخر تحويل 36,780 💎')">سجل الماس</span></div>
-<div class="balanceNum">${diamonds.toLocaleString()}</div></div>
-<p style="color:#aaa">استبدل الماس بعملات ذهبية:</p>
-`+ex.map(x=>`<div class="row" onclick="exchange(${x[0]},${x[1]})"><span>🪙 ${x[0].toLocaleString()}</span><span class="pill">💎 ${x[1].toLocaleString()}</span></div>`).join(''));
-}}
-function charge(){balance+=100000;updateCoins();wallet('gold');toast('تم شحن 100,000 🪙 تجريبيا')}
-function exchange(coinsAmt,diaAmt){if(diamonds<diaAmt)return toast('الماس لا يكفي 💎');diamonds-=diaAmt;balance+=coinsAmt;updateCoins();wallet('diamond');toast('تم الاستبدال 🪙')}
-function levelPage(){openSub('مستوى المستخدم',`
-<div class="shield">🛡️</div>
-<div style="text-align:center"><img class="av" style="width:64px;height:64px" src="https://i.pravatar.cc/150?img=11"><h3>أبو فهد</h3>
-<span class="lvBadge" style="background:#b45309">Lv.2 🛡️</span>
-<p><span class="pill">3124.4k/4320k</span></p>
-<div class="bar"><i style="width:72%"></i></div>
-<p>Lv.3 &nbsp; لا تزال بحاجة إلى 1195560 نقطة خبرة للترقية إلى المستوى التالي.</p></div>
-<div class="row" onclick="toast('حقق Lv.5 لتحصل على المكافأة 🎁')"><span>تحقيق المستوى <b style="color:#f6c945">lv.5</b> للحصول على المكافأة</span><span>ترقية الحساب ‹</span></div>
-<h3>حزمة المكافآت لكل مستوى</h3>
-<p style="color:#ddd">يمكنك الحصول عليه عند الترقية، ويمكنك الحصول عليه إذا قمت بتسجيل الدخول كل شهر.</p>
-<div class="g4">
-<div class="tile"><i>🪙</i><small>كونزات<br>x540,000</small></div>
-<div class="tile"><i>🆔</i><small>بطاقة ايدي<br>x5d</small></div>
-<div class="tile"><i>🏍️</i><small>Upgrade<br>x5d</small></div>
-<div class="tile"><i>⭕</i><small>Lv.5<br>x5d</small></div></div>
-<h3>أيقونات المستوى</h3>
-<div style="display:flex;gap:8px;overflow:auto">
-<span class="lvBadge" style="background:#b45309">Lv.1 🛡️</span>
-<span class="lvBadge" style="background:#3b82f6">Lv.10 🛡️</span>
-<span class="lvBadge" style="background:#a855f7">Lv.20 🛡️</span>
-<span class="lvBadge" style="background:#22c55e">Lv.30 🛡️</span>
-<span class="lvBadge" style="background:#f97316">Lv.40 🛡️</span></div>
-<p style="color:#aaa">⭐ Lv.1~9 &nbsp; ⭐ Lv.10~19 &nbsp; ⭐ Lv.20~29 &nbsp; ⭐ Lv.30~39</p>
-<h3>ميدالية الإنجاز 🏅</h3>
-<div class="row"><span>🏅 ميدالية أول هدية</span><b>تم</b></div>
-<div class="row"><span>🏅 ميدالية أول غرفة</span><b>تم</b></div>`)}
-function vipPage(n){let prices=[15,30,60,120,250,500];
-openSub('VIP',`
-<div class="wTabs" style="font-size:16px">${[1,2,3,4,5,6].map(i=>`<span class="${i==n?'on':''}" onclick="vipPage(${i})">VIP${i}</span>`).join('')}</div>
-<div style="text-align:center;background:radial-gradient(circle,#7c2d12,#1c0a02);border:1px solid #b8860b;border-radius:20px;padding:22px">
-<div style="font-size:105px">🐺</div><h1 style="color:#f6c945;margin:4px">VIP${n}</h1></div>
-<h3 style="text-align:center;color:#f6c945">المظهر النبيل ${6+n}/14</h3>
-<div class="grid" style="grid-template-columns:repeat(3,1fr)">
-<div class="tile"><i>💬</i><small>فقاعة الدردشة</small></div>
-<div class="tile"><i>⭕</i><small>إطار الصورة الشخصية الحصري</small></div>
-<div class="tile"><i>🏷️</i><small>لقب VIP</small></div>
-<div class="tile"><i>🚗</i><small>دخولية VIP</small></div>
-<div class="tile"><i>🎁</i><small>هدية VIP</small></div>
-<div class="tile"><i>👑</i><small>شارة VIP</small></div></div>
-<p style="color:#f6c945;text-align:center">يمكن ل VIP${n} الحصول على إجمالي ${(n*270000).toLocaleString()} عملات ذهبية إضافية عن طريق تسجيل الدخول لمدة 30 يوماً</p>
-<div style="display:flex;gap:12px;align-items:center"><b style="color:#f6c945">$${prices[n-1]}/30 days</b><button onclick="toast('تم شراء VIP${n} تجريبيا 👑')">اشراء</button></div>`)}
-function frames(){openSub('الإطارات والدخوليات 🖼️',['إطار التاج الذهبي 👑','دخولية السيارة الرياضية 🏎️','إطار الألماس 💎'].map(x=>`<div class="row" onclick="toast('تم تجهيز: ${x}')"><span>${x}</span><b>استخدام</b></div>`).join(''))}
-function profile(n,img){openSub(n,`<div style="text-align:center"><img class="av" src="https://i.pravatar.cc/150?img=${img}"><h3>${n} ✔️</h3><p style="color:#f6c945">الثراء Lv.50 | الجاذبية Lv.45</p></div><button onclick="privateChat('${n}',${img})">💬 مراسلة</button><button onclick="toast('تمت المتابعة ❤️')">❤️ متابعة</button>`)}
-function privateChat(n,img){img=img||47;openSub('دردشة خاصة',`
-<div class="pHead"><img src="https://i.pravatar.cc/150?img=${img}"><span><b>${n}</b><br><small style="color:#22c55e">● متصل الآن</small></span></div>
-<div id="pc"><div class="bubble them">أهلا بيك في موجا 🌹</div><div class="bubble them">عامل ايه؟</div></div>
-<div class="emojis">${["😂","❤️","🌹","👏","🔥","😍"].map(e=>`<span onclick="pm.value+='${e}'">${e}</span>`).join('')}</div>
-<div class="pBar"><input id="pm" placeholder="اكتب رسالة..."><button onclick="sendPrivate()">إرسال</button></div>`)}
-function sendPrivate(){if(!pm.value)return;pc.innerHTML+=`<div class="bubble mine">${pm.value}</div>`;pm.value='';scrollTo(0,99999);
-setTimeout(()=>{pc.innerHTML+=`<div class="bubble them">${["تمام الحمد لله 😍","ادخل الروم بسرعة 🎤","بعتلك هدية 🎁","😂😂😂"][Math.floor(Math.random()*4)]}</div>`;scrollTo(0,99999)},900)}
-function searchRoom(v){sr.innerHTML=R.filter(r=>r[0].includes(v)).map(r=>`<div class="row" onclick="enter('${r[0]}')"><span>🎤 ${r[0]}</span><b>دخول</b></div>`).join('')}
-function openSub(t,b){subTitle.textContent=t;subBody.innerHTML=b;show('sub')}
-</script></body></html>
+/* الصفحة الشخصية */
+function myProfile(){
+let age=new Date().getFullYear()-new Date(myBirth).getFullYear();
+openSub('',`
+<div class="coverWrap"><img src="${myAvatarSrc}">
+<div class="editSquare" onclick="personalInfo()">✏️</div>
+<div class="photoCount">1/3</div></div>
+<div class="cpBanner"><img src="https://i.pravatar.cc/150?img=47"><span style="font-size:44px">💍</span><img src="${myAvatarSrc}"></div>
+<div style="text-align:right">
+<span style="color:#22c55e">●</span> <b style="font-size:23px;color:#f6c945">${myName}</b>
+<span class="lvBadge" style="background:#ec4899">${age} ${myGender=='فتيات'?'♀':'♂'}</span>
+<span class="lvBadge" style="background:#b45309">LV.2 🛡️</span> 🇪🇬
+<p>UID:728461905 📋</p>
+<span class="lvBadge" style="background:#d4a017;color:#000">New ⭐</span>
+<span class="lvBadge" style="background:#2563eb">العملاقة 💎</span><br><br>
+<span class="lvBadge" style="background:#3b82f6">مجموعة العضوية 03</span>
+<span class="lvBadge" style="background:#3b82f6">مجموعة العضوية 02</span></div>
+<div class="stats statBox">
+<div><b>1</b><small>متابعة</small></div>
+<div><b>2</b><small>معجبين</small></div>
+<div><b>2.9M</b><small>كاريزما</small></div></div>
+<p style="color:#ccc">${myBio||'هذا الشخص كسول جدًا ولم يكتب أي شيء'}</p>
+<div class="wTabs"><span class="on">حولي</span><span onclick="toast('الحالات: لا توجد حالة')">الحالات</span><span onclick="toast('علاقة CP: نورة 💞')">علاقة</span></div>
+<div class="row" onclick="toast('عائلتي: أحلى الأصدقاء')"><span>عائلتي</span><span>‹</span></div>
+<div style="background:linear-gradient(135deg,#134e4a,#0f766e);border:2px solid #a5f3fc;border-radius:18px;padding:20px;text-align:center;cursor:pointer" onclick="toast('أحلى الأصدقاء 2/40')">
+<b style="font-size:21px">أحلى الأصدقاء 💎</b><p>👤 2/40</p></div>
+<div class="row" onclick="levelPage()"><span>ميدالية الشرف</span><span>‹</span></div>
+<p style="text-align:center;color:#aaa;font-size:19px">📦<br>لا توجد ميدالية</p>
+<div class="row" onclick="frames()"><span>سيارة فاخرة (1)</span><span>‹</span></div>
+<div class="tile" style="height:110px" onclick="frames()"><i>🏎️</i><small>سيارة ذهبية</small></div>
+<div class="row" onclick="frames()"><span>أغطية الرأس (3)</span><span>‹</span></div>
+<div class="g4" style="grid-template-columns:repeat(3,1fr)">
+<div class="tile"><i>👑</i><small>إطار بنفسجي</small></div>
+<div class="tile"><i>👑</i><small>إطار ذهبي</small></div>
+<div class="tile"><i>👑</i><small>إطار ألماسي</small></div></div>`)}
+function personalInfo(){
+openSub('معلومات شخصية',`
+<div class="photoGrid">
+<div class="photoCell big" onclick="toast('صورة الغلاف')
