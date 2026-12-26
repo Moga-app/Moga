@@ -1,83 +1,69 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Moga | موجا</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moga</title>
 <style>
-*{box-sizing:border-box;font-family:Tahoma,Arial}body{margin:0;background:#0b0703;color:#fff;padding-bottom:78px}
-header{position:sticky;top:0;background:#140d05;padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #6b4a12;z-index:5}
-.logo{font-size:28px;font-weight:bold;color:#f5c542}.gold{color:#f5c542}
+*{box-sizing:border-box;font-family:Tahoma}body{margin:0;background:#090503;color:#fff;padding-bottom:82px}
+header{position:sticky;top:0;z-index:9;background:rgba(20,12,3,.95);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #8a6414}
+.logo{font-size:30px;font-weight:900;color:#f6c945;text-shadow:0 0 15px #b8860b}.coin{background:#2a1a05;border:1px solid #b8860b;padding:7px 12px;border-radius:25px}
 .page{display:none;padding:14px}.page.active{display:block}
-.banner{background:linear-gradient(135deg,#3a2405,#b8860b);padding:20px;border-radius:18px;text-align:center;font-size:22px;font-weight:bold;margin-bottom:14px}
+.banner{height:150px;border-radius:20px;overflow:hidden;position:relative;margin-bottom:14px;border:1px solid #b8860b}
+.banner img{width:100%;height:100%;object-fit:cover}.banner div{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:16px;font-size:24px;font-weight:900}
+.tabs{display:flex;gap:8px;overflow:auto;margin:10px 0}.tabs span{background:#211305;border:1px solid #7a5514;padding:8px 16px;border-radius:25px;white-space:nowrap}.tabs .on{background:linear-gradient(#ffe29a,#d4a017);color:#000;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#1c1206;border:1px solid #7a5514;border-radius:16px;padding:14px;text-align:center}
-.avatar{width:72px;height:72px;border-radius:50%;margin:auto;background:radial-gradient(circle,#ffe29a,#b8860b);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid #f5c542}
-button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:11px 18px;border-radius:25px;font-weight:bold;cursor:pointer}
-input{width:100%;padding:13px;border-radius:25px;border:1px solid #7a5514;background:#1c1206;color:#fff;margin:8px 0}
-nav{position:fixed;bottom:0;right:0;left:0;background:#140d05;border-top:1px solid #6b4a12;display:flex;justify-content:space-around;padding:9px 0;z-index:9}
-nav div{text-align:center;font-size:13px;cursor:pointer;color:#ddd}nav .sel{color:#f5c542;font-weight:bold}
-.center{background:radial-gradient(circle,#ffe29a,#b8860b);width:56px;height:56px;border-radius:50%;margin-top:-28px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#000}
-.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;margin:18px 0}
-.mic .avatar{width:62px;height:62px;font-size:26px}.speaking{box-shadow:0 0 18px #7CFC00}
-.chat{background:#1c1206;border-radius:14px;padding:10px;margin:8px 0}
-.row{display:flex;justify-content:space-between;align-items:center;background:#1c1206;border:1px solid #5c400e;padding:14px;border-radius:14px;margin:9px 0}
-</style>
-</head>
-<body>
-<header><div class="logo">Moga 👑</div><div>🔍 🔔 &nbsp;🪙 12,450</div></header>
+.room{border-radius:18px;overflow:hidden;background:#1c1206;border:1px solid #7a5514}.room img{width:100%;height:115px;object-fit:cover}
+.room div{padding:10px}.room button,.goldbtn{width:100%;background:linear-gradient(#ffe29a,#d4a017);border:0;padding:11px;border-radius:25px;font-weight:bold}
+.av{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid #f6c945}
+.row{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#211305,#120a02);border:1px solid #6b4a12;padding:13px;border-radius:16px;margin:9px 0}
+.row img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #f6c945}
+nav{position:fixed;bottom:0;right:0;left:0;background:#140d05;border-top:1px solid #8a6414;display:flex;justify-content:space-around;padding:9px 0;z-index:10}
+nav div{text-align:center;font-size:13px;color:#ddd}nav .sel{color:#f6c945;font-weight:bold}
+.center{width:58px;height:58px;border-radius:50%;margin:-30px auto 2px;background:radial-gradient(circle,#fff0b3,#d4a017);display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 0 20px #d4a017}
+input{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514;background:#1c1206;color:#fff;margin:8px 0}
+.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;margin:18px 0}.mics img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #f6c945}
+.speaking{box-shadow:0 0 0 4px #22c55e,0 0 22px #22c55e}.empty{width:64px;height:64px;border-radius:50%;border:2px dashed #8a6414;margin:auto;display:flex;align-items:center;justify-content:center;font-size:26px;color:#f6c945}
+.chat{background:rgba(0,0,0,.45);border:1px solid #5c400e;padding:9px 12px;border-radius:14px;margin:7px 0}
+.gift{background:radial-gradient(circle at top,#3a2405,#140d05);border:1px solid #8a6414;border-radius:18px;padding:16px;text-align:center}.gift i{font-size:58px;font-style:normal;filter:drop-shadow(0 0 12px gold)}
+.cover{height:130px;border-radius:20px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}
+</style></head><body>
+<header><div class="logo">👑 Moga</div><div class="coin">🪙 12,450 ＋</div></header>
 
 <section id="home" class="page active">
-<div class="banner">👑 بطاقة VIP الذهبية<br><small>وناسة تجمعنا في موجا</small></div>
-<h3>🔥 غرف مباشرة</h3><div class="grid" id="rooms"></div>
-</section>
+<div class="banner"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900"><div>بطاقة VIP الذهبية 👑<small style="font-size:14px">وناسة تجمعنا في موجا</small></div></div>
+<div class="tabs"><span class="on">الكل</span><span>🔥 رائج</span><span>🎤 غناء</span><span>💬 دردشة</span><span>🎮 ألعاب</span></div>
+<h3>🔥 غرف مباشرة</h3><div class="grid" id="rooms"></div></section>
 
-<section id="discover" class="page"><h2>اكتشاف</h2>
-<div class="grid"><div class="card">🎤<h3>غناء</h3></div><div class="card">💬<h3>دردشة</h3></div><div class="card">🎮<h3>ألعاب</h3></div><div class="card">❤️<h3>تعارف</h3></div></div>
-<h3>🏆 الترتيب</h3><div class="row"><span>🥇 أبو فهد</span><b class="gold">Lv.58</b></div><div class="row"><span>🥈 نورة</span><b class="gold">Lv.52</b></div><div class="row"><span>🥉 سالم</span><b class="gold">Lv.49</b></div>
-</section>
+<section id="discover" class="page"><h2>اكتشاف</h2><div class="grid" id="cats"></div><h3>🏆 ترتيب اليوم</h3><div id="rank"></div></section>
 
-<section id="invite" class="page"><h2>إنشاء غرفة</h2>
-<input id="roomName" placeholder="اسم الغرفة"><input placeholder="وصف الغرفة">
-<button onclick="createRoom()">🎤 إنشاء ودخول الغرفة</button></section>
+<section id="invite" class="page"><h2>إنشاء غرفة 🎤</h2><input id="rn" placeholder="اسم الغرفة"><input placeholder="وصف الغرفة"><button class="goldbtn" onclick="enter(rn.value||'غرفتي')">إنشاء ودخول الغرفة</button></section>
 
-<section id="messages" class="page"><h2>رسالة</h2>
-<div class="row"><span>👩 نورة<br><small>مساء الخير 🌹</small></span><b class="gold">3</b></div>
-<div class="row"><span>👨 سالم<br><small>ادخل الغرفة</small></span><b>أمس</b></div></section>
+<section id="messages" class="page"><h2>رسالة</h2><div id="msgs"></div></section>
 
-<section id="me" class="page"><div style="text-align:center"><div class="avatar">👑</div><h2>أبو فهد ✔️</h2><p>ID: 728461905</p><p class="gold">مستوى الثراء Lv.58 | الجاذبية Lv.42</p></div>
-<div class="row"><span>👛 محفظتي</span><b class="gold">12,450 🪙</b></div>
+<section id="me" class="page"><div class="cover"><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900"></div>
+<div style="text-align:center;margin-top:-38px"><img class="av" src="https://i.pravatar.cc/150?img=12"><h2>أبو فهد ✔️ 👑</h2><p>ID: 728461905</p><p style="color:#f6c945">الثراء Lv.58 &nbsp;|&nbsp; الجاذبية Lv.42</p></div>
+<div class="row"><span>👛 محفظتي</span><b style="color:#f6c945">12,450 🪙</b></div>
 <div class="row" onclick="show('gifts')"><span>🎁 متجر الهدايا</span><span>‹</span></div>
 <div class="row"><span>🖼️ الإطارات والدخوليات</span><span>‹</span></div>
 <div class="row"><span>👨‍👩‍👧 العائلة</span><span>‹</span></div>
 <div class="row"><span>🏢 الوكالة</span><span>‹</span></div>
 <div class="row"><span>⚙️ الإعدادات</span><span>‹</span></div></section>
 
-<section id="room" class="page"><button onclick="show('home')">✕ خروج</button>
-<h2 id="title">☕ قهوة المساء</h2><div style="text-align:center"><div class="avatar speaking">👑</div><h3>المضيف</h3></div>
-<div class="mics" id="mics"></div><div id="chat"></div>
-<input id="msg" placeholder="اكتب رسالة..."><button onclick="send()">إرسال</button>
-<button onclick="show('gifts')">🎁 هدية</button></section>
+<section id="room" class="page"><button class="goldbtn" style="width:auto" onclick="show('home')">✕ خروج</button>
+<h2 id="rt">قهوة المساء</h2><div style="text-align:center"><img class="av speaking" src="https://i.pravatar.cc/150?img=32"><h3>نورة 👑 المضيفة</h3></div>
+<div class="mics" id="mics"></div><div id="chat"><div class="chat"><b style="color:#f6c945">خالد:</b> مساء الوناسة 🌹</div></div>
+<input id="msg" placeholder="اكتب رسالة..."><button class="goldbtn" onclick="send()">إرسال</button><br><br>
+<button class="goldbtn" onclick="show('gifts')">🎁 إرسال هدية</button></section>
 
-<section id="gifts" class="page"><h2>🎁 متجر الهدايا</h2><div class="grid" id="giftGrid"></div></section>
+<section id="gifts" class="page"><h2>🎁 متجر الهدايا</h2><div class="tabs"><span class="on">الكل</span><span>🌹 ورد</span><span>🏎️ سيارات</span><span>🏰 قصور</span><span>💍 خواتم</span></div><div class="grid" id="giftGrid"></div></section>
 
-<nav>
-<div class="sel" onclick="show('home',this)">🎉<br>حفلات</div>
-<div onclick="show('discover',this)">🧭<br>اكتشاف</div>
-<div onclick="show('invite',this)"><div class="center">🎤</div>دعوة</div>
-<div onclick="show('messages',this)">💬<br>رسالة</div>
-<div onclick="show('me',this)">👤<br>أنا</div>
-</nav>
+<nav><div class="sel" onclick="show('home',this)">🎉<br>حفلات</div><div onclick="show('discover',this)">🧭<br>اكتشاف</div><div onclick="show('invite',this)"><div class="center">🎤</div>دعوة</div><div onclick="show('messages',this)">💬<br>رسالة</div><div onclick="show('me',this)">👤<br>أنا</div></nav>
+
 <script>
-let roomsData=[["قهوة المساء","☕",1200],["سهرة مصرية","🌙",980],["طرب أصيل","🎶",760],["ضحك ولعب","😂",540]];
-rooms.innerHTML=roomsData.map(r=>`<div class="card"><div class="avatar">${r[1]}</div><h3>${r[0]}</h3><p>👥 ${r[2]}</p><button onclick="enter('${r[0]}')">دخول</button></div>`).join('');
-mics.innerHTML=["نورة","خالد","ريم","سالم","دانة","عمر","",""].map((n,i)=>`<div class="mic"><div class="avatar ${i==0?'speaking':''}">${n?'🎤':'＋'}</div><small>${n||'فارغ'}</small></div>`).join('');
-let gifts=[["وردة ذهبية","🌹",100],["تاج ملكي","👑",500],["خاتم ألماس","💍",800],["سيارة رياضية","🏎️",1000],["قصر","🏰",2500],["طائرة خاصة","✈️",5000]];
-giftGrid.innerHTML=gifts.map(g=>`<div class="card"><div style="font-size:52px">${g[1]}</div><h3>${g[0]}</h3><p class="gold">🪙 ${g[2]}</p><button onclick="alert('تم إرسال ${g[0]} 🎁')">إرسال</button></div>`).join('');
-function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(el){document.querySelectorAll('nav div').forEach(d=>d.classList.remove('sel'));el.classList.add('sel')}window.scrollTo(0,0)}
-function enter(name){title.textContent=name;show('room')}
-function createRoom(){enter(roomName.value||'غرفتي')}
-function send(){if(msg.value){chat.innerHTML+=`<div class="chat"><b class="gold">أنا:</b> ${msg.value}</div>`;msg.value=''}}
-</script>
-</body>
-</html>
+let R=[["قهوة المساء",1200,"photo-1495474472287-4d71bcdd2085"],["سهرة مصرية",980,"photo-1514525253161-7a46d19cd819"],["طرب أصيل",760,"photo-1511671782779-c97d3d27a1d4"],["ضحك ولعب",540,"photo-1529156069898-49953e39b3ac"]];
+rooms.innerHTML=R.map(r=>`<div class="room"><img src="https://images.unsplash.com/${r[2]}?w=600"><div><b>${r[0]}</b><p>👥 ${r[1]} &nbsp; 🔴 مباشر</p><button onclick="enter('${r[0]}')">دخول الغرفة</button></div></div>`).join('');
+cats.innerHTML=[["غناء","🎤"],["دردشة","💬"],["ألعاب","🎮"],["تعارف","❤️"]].map(c=>`<div class="gift"><i>${c[1]}</i><h3>${c[0]}</h3></div>`).join('');
+rank.innerHTML=[["أبو فهد",58,12],["نورة",52,47],["سالم",49,33]].map((u,i)=>`<div class="row"><span>${["🥇","🥈","🥉"][i]} <img src="https://i.pravatar.cc/100?img=${u[2]}"> ${u[0]}</span><b>Lv.${u[1]}</b></div>`).join('');
+msgs.innerHTML=[["نورة","مساء الخير 🌹",47,"3"],["سالم","ادخل الغرفة 🎤",33,"أمس"],["ريم","بعتلك هدية 🎁",44,"أمس"]].map(m=>`<div class="row"><span><img src="https://i.pravatar.cc/100?img=${m[2]}"> <b>${m[0]}</b><br><small>${m[1]}</small></span><b style="color:#f6c945">${m[3]}</b></div>`).join('');
+mics.innerHTML=["خالد|13","ريم|44","سالم|33","دانة|45","عمر|15","ليان|26","",""].map(x=>{let a=x.split("|");return a[0]?`<div><img class="${a[0]=='خالد'?'speaking':''}" src="https://i.pravatar.cc/120?img=${a[1]}"><br><small>${a[0]} 🎤</small></div>`:`<div><div class="empty">＋</div><small>فارغ</small></div>`}).join('');
+giftGrid.innerHTML=[["وردة ذهبية","🌹",100],["تاج ملكي","👑",500],["خاتم ألماس","💍",800],["سيارة رياضية","🏎️",1000],["قصر","🏰",2500],["طائرة خاصة","✈️",5000]].map(g=>`<div class="gift"><i>${g[1]}</i><h3>${g[0]}</h3><p style="color:#f6c945">🪙 ${g[2]}</p><button class="goldbtn" onclick="alert('تم إرسال ${g[0]} 🎁')">إرسال</button></div>`).join('');
+function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(el){document.querySelectorAll('nav>div').forEach(d=>d.classList.remove('sel'));el.classList.add('sel')}scrollTo(0,0)}
+function enter(n){rt.textContent=n;show('room')}
+function send(){if(msg.value){chat.innerHTML+=`<div class="chat"><b style="color:#f6c945">أنا:</b> ${msg.value}</div>`;msg.value=''}}
+</script></body></html>
