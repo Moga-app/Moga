@@ -6,7 +6,7 @@ header{position:sticky;top:0;z-index:9;background:rgba(20,12,3,.96);padding:8px 
 .logo{font-size:18px;font-weight:900;color:#f6c945}
 .coin,.icon{background:#2a1a05;border:1px solid #b8860b;padding:4px 6px;border-radius:25px;cursor:pointer;font-size:12px}
 .page{display:none;padding:14px}.page.active{display:block}
-#sub{padding-top:78px}
+#sub{padding-top:105px}
 .banner{height:95px;border-radius:16px;overflow:hidden;position:relative;border:1px solid #b8860b}.banner img{width:100%;height:100%;object-fit:cover}
 .banner div{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:17px;font-weight:900}
 .tabs{display:flex;gap:8px;overflow:auto;margin:10px 0}.tabs span{background:#211305;border:1px solid #7a5514;padding:6px 14px;border-radius:25px;white-space:nowrap;cursor:pointer;font-size:14px}.tabs .on{background:linear-gradient(#ffe29a,#d4a017);color:#000;font-weight:bold}
@@ -14,7 +14,7 @@ header{position:sticky;top:0;z-index:9;background:rgba(20,12,3,.96);padding:8px 
 button{width:100%;background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px;border-radius:25px;font-weight:bold;cursor:pointer;margin:5px 0}
 .row{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#211305,#120a02);border:1px solid #6b4a12;padding:13px;border-radius:16px;margin:9px 0;cursor:pointer}
 .row img,.av{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #f6c945}.av{width:80px;height:80px;border-width:3px}
-nav{position:fixed;bottom:0;right:0;left:0;background:#140d05;border-top:1px solid #8a6414;display:flex;justify-content:space-around;padding:9px 0;z-index:10}
+nav{position:fixed;bottom:0;right:0;left:0;background:#140d05;border-top:1px solid #8a6414;display:flex;justify-content:space-around;padding:9px 0;z-index:10;direction:rtl}
 nav div{text-align:center;font-size:13px;color:#ddd;cursor:pointer;width:20%}
 nav .sel{color:#f6c945;font-weight:bold}
 .nic{display:inline-flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;font-size:24px;transition:.25s}
@@ -51,8 +51,8 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 .emojis{font-size:29px;display:flex;gap:12px;overflow:auto;padding:8px 0}.emojis span{cursor:pointer}
 .pHead{display:flex;align-items:center;gap:11px;background:#1c1206;border:1px solid #6b4a12;padding:11px;border-radius:16px}
 .pHead img{width:52px;height:52px;border-radius:50%;border:2px solid #f6c945;object-fit:cover}
-.bubble{max-width:78%;padding:11px 14px;border-radius:18px;margin:9px 0;line-height:1.6}
-.them{background:#2a1a05;border:1px solid #6b4a12;border-bottom-right-radius:4px}
+.bubble{max-width:78%;width:fit-content;padding:11px 14px;border-radius:18px;margin:9px 0;line-height:1.6;direction:rtl}
+.them{background:#2a1a05;border:1px solid #6b4a12;border-bottom-right-radius:4px;margin-left:auto}
 .mine{background:linear-gradient(#ffe29a,#d4a017);color:#000;margin-right:auto;border-bottom-left-radius:4px;font-weight:bold}
 #pc{padding-bottom:130px}
 .pBar{position:fixed;bottom:142px;right:14px;left:14px;z-index:5;background:#090503;display:flex;gap:8px;align-items:center;padding:4px 0}.pBar input{flex:1;margin:0}.pBar button{width:76px;margin:0}
@@ -128,6 +128,8 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 .day.done{opacity:.75}.day.done:after{content:"✔";position:absolute;bottom:16px;right:0;left:0;color:#22c55e;font-size:15px;font-weight:900}
 .day.today{border-color:#ffe29a;box-shadow:0 0 16px #f6c945;background:#f6c94533}
 .day.wide{grid-column:span 4;display:flex;justify-content:space-around;align-items:center;padding-top:24px}
+.topTabs{display:flex;gap:22px;justify-content:flex-end;font-size:19px;margin:2px 0 12px;direction:rtl}.topTabs span{cursor:pointer;color:#aaa;padding-bottom:5px}.topTabs .on{color:#f6c945;border-bottom:3px solid #f6c945;font-weight:bold}
+.actWrap{display:flex;gap:10px;direction:rtl}.actSide{width:82px;text-align:center}.actSide div{padding:14px 2px;cursor:pointer;border-radius:14px}.actSide .on{background:linear-gradient(#7c2d12,#d97706)}.actMain{flex:1;min-width:0}
 </style></head><body>
 <div id="toast"></div>
 <div id="effect"><div class="bigEmoji" id="fxEmoji">🎁</div><div class="fxBanner" id="fxText"></div></div>
@@ -146,11 +148,24 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 <span class="icon" onclick="openCheckin()" title="تسجيل الدخول">📅✔️</span>
 <span class="icon" onclick="openSub('الإشعارات 🔔','<div class=row><span>🎁 نورة بعتتلك وردة ذهبية</span></div>')">🔔</span>
 <span class="coin" onclick="wallet('gold')">🪙<b id="coins">1471940</b>＋</span></div></header>
-<section id="home" class="page active"><div class="banner"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900"><div>بطاقة VIP الذهبية 👑<small style="font-size:12px">وناسة تجمعنا في موجا</small></div></div>
+<section id="home" class="page active">
+<div class="topTabs"><span onclick="show('invite')">أنا</span><span class="on">حفلات</span><span onclick="show('activities')">الأنشطة 🔴</span></div>
+<div class="banner"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900"><div>بطاقة VIP الذهبية 👑<small style="font-size:12px">وناسة تجمعنا في موجا</small></div></div>
 <div class="tabs" id="tabs"></div><h3 style="margin:6px 0">🔥 غرف مباشرة</h3><div class="grid" id="rooms"></div></section>
+<section id="activities" class="page">
+<div class="topTabs"><span onclick="show('invite')">أنا</span><span onclick="show('home')">حفلات</span><span class="on">الأنشطة 🔴</span></div>
+<div class="actWrap"><div class="actSide">
+<div class="on">🔥<br>Hot</div><div onclick="wallet('gold')">🪙<br>العملات والزخارف</div>
+<div onclick="vipPage(1)">👑<br>VIP</div><div onclick="levelPage()">🏅<br>مستخدم</div></div>
+<div class="actMain">
+<div class="banner" style="height:110px" onclick="wallet('gold')"><img src="https://images.unsplash.com/photo-1518895312742-9c2355c4a71e?w=900"><div>الشحن قوائد 🎁<small style="font-size:12px">قم بإيداع 1 دولار واحصل على حزمة بقيمة 30 دولاراً</small></div></div>
+<div class="banner" style="height:110px;margin-top:12px" onclick="wallet('gold')"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900"><div>الكثير من الكونزات 🪙<small style="font-size:12px">يمكنك الحصول على كونزات من خلال تقديم الهدايا في الغرفة</small></div></div>
+<div class="banner" style="height:110px;margin-top:12px" onclick="toast('مكافآت العائلة الأسبوعية 👨‍👩‍👧')"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900"><div>مكافآت العائلة الأسبوعية<small style="font-size:12px">انضم إلى العائلة وقدم الهدايا</small></div></div>
+<div class="banner" style="height:110px;margin-top:12px" onclick="toast('أرسل هدية واسترد العملات 🎁')"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900"><div>أرسل هدية واسترد العملات<small style="font-size:12px">هدايا استرداد العملات الفائقة متاحة الآن</small></div></div>
+</div></div></section>
 <section id="discover" class="page"><h2>اكتشاف</h2><div class="grid" id="cats"></div><h3>🏆 ترتيب اليوم</h3><div id="rank"></div></section>
 <section id="invite" class="page">
-<div class="tabs"><span class="on">أنا</span><span onclick="show('home')">حفلات</span><span onclick="toast('الأنشطة قريبا 🎉')">الأنشطة 🔴</span></div>
+<div class="topTabs"><span class="on">أنا</span><span onclick="show('home')">حفلات</span><span onclick="show('activities')">الأنشطة 🔴</span></div>
 <h3>غرفتي</h3>
 <div class="myRoom" onclick="enter('غرفتي')"><img class="coverImg" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500">
 <div style="flex:1"><b>مرحباً 🇪🇬</b><p>أبو فهد 👑</p><small>🎙️ 0</small></div></div>
@@ -194,7 +209,7 @@ input,select{width:100%;padding:14px;border-radius:25px;border:1px solid #7a5514
 <div class="circleBtn" onclick="toast('تم إرسال البلاغ 🚩')">🚩</div></div>
 <div class="roomName"><span><b id="rt">مرحباً</b><br><small>ID:10065708</small></span><img src="https://i.pravatar.cc/100?img=47"></div></div>
 <div class="seats" id="seats"></div>
-<div class="chatTabs"><span class="on">جميع</span><span>محادثة</span></div>
+<div class="chatTabs"><span class="on" onclick="setChatTab(this,'all')">جميع</span><span onclick="setChatTab(this,'chat')">محادثة</span></div>
 <div id="chat"><div class="chat">اعلان رسمي: يروج App للدردشة المتحضرة والأصدقاء، إذا كان اسم الغرفة والغطاء والمحتوى والتعليق يحتوي على ابتذال وإغراء وسياسة وما إلى ذلك، فستتم معاقبتك؛ احذر من السلوكيات الاحتيالية مثل تخزين القيمة وحماية سلامة الممتلكات وتجنب الخسائر؛ يقوم المفتشون بإجراء عمليات تفتيش عبر الإنترنت على مدار 24 ساعة</div>
 <div class="chat">إعلان الغرفة: مرحباً بكل الأصدقاء</div>
 <div class="chat">دخل الغرفة J E.E إنه لاعب جديد، هيا تفاعل معه.</div>
@@ -236,6 +251,7 @@ let MEMBERS=[["نورة",47],["سالم",33],["ليلى",44],["عمر",12],["س�
 let selectedTo=new Set([0]);
 history.replaceState({page:'home'},'');
 function copyUID(){if(navigator.clipboard)navigator.clipboard.writeText('728461905');toast('تم نسخ UID: 728461905 📋')}
+function setChatTab(el,mode){document.querySelectorAll('.chatTabs span').forEach(s=>s.classList.remove('on'));el.classList.add('on');document.querySelectorAll('.giftMsg').forEach(g=>g.style.display=mode=='chat'?'none':'')}
 let REWARDS=[
 ["🪙","x 500000",500000],["🪙","x 500000",500000],["🌙","x 3d",0],["🪙","x 500000",500000],
 ["🪙","x 600000",600000],["🪙","x 500000",500000],["🪙","x 600000",600000]];
@@ -324,7 +340,7 @@ let total=selectedGift.price*giftQty*selectedTo.size;
 if(selectedGift.price==0){if(bagCount<giftQty*selectedTo.size)return toast('اللي في الحقيبة لا يكفي 🎒');bagCount-=giftQty*selectedTo.size}
 else{if(balance<total)return toast('عملاتك لا تكفي، اشحن 🪙');balance-=total;updateCoins()}
 closeSheets();
-chat.innerHTML+=`<div class="chat">🎁 <b style="color:#f6c945">${myName}</b> أرسل ${selectedGift.emoji} ${selectedGift.name} x${giftQty} إلى ${names}</div>`;
+chat.innerHTML+=`<div class="chat giftMsg">🎁 <b style="color:#f6c945">${myName}</b> أرسل ${selectedGift.emoji} ${selectedGift.name} x${giftQty} إلى ${names}</div>`;
 chat.scrollTop=chat.scrollHeight;
 fxEmoji.textContent=selectedGift.emoji;
 fxText.textContent=`${myName} أرسل ${selectedGift.name} x${giftQty} إلى ${names} 🎁`;
@@ -338,7 +354,7 @@ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));docu
 if(id!='sub')last=id;current=id;
 document.body.classList.toggle('inRoom',id=='room');
 bottom.style.display=id=='room'?'none':'flex';topbar.style.display=id=='room'?'none':'flex';
-let idx={home:0,discover:1,invite:2,messages:3,me:4}[id];
+let idx={home:0,activities:0,discover:1,invite:2,messages:3,me:4}[id];
 if(idx!==undefined){document.querySelectorAll('nav>div').forEach((d,i)=>d.classList.toggle('sel',i==idx))}
 if(!goingBack)history.pushState({page:id},'');
 scrollTo(0,0)}
