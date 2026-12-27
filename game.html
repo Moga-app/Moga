@@ -6,19 +6,14 @@
 #bank .back{display:block;margin:3px auto}
 #board{flex:1;position:relative;background:radial-gradient(ellipse at center,#1a7a3c,#0b3d20 75%);border:3px solid #d4a017;border-radius:18px;min-height:42dvh;direction:ltr;box-shadow:inset 0 0 40px #000a;overflow:hidden}
 #snake{position:absolute;left:50%;margin-left:-180px;top:8px;width:360px;height:230px;transform-origin:top center}
-.tile{background:linear-gradient(145deg,#fffef8,#f7efdb 55%,#e9dcbc);border-radius:7px;border:2px solid #8a6d2f;cursor:pointer;position:absolute;box-shadow:0 3px 5px #0009,inset 0 1px 0 #fff}
+.tile{background:#fffdf5;border-radius:7px;border:2px solid #8a6d2f;cursor:pointer;position:absolute;overflow:hidden}
 .hTile{display:flex}.vTile{display:flex;flex-direction:column}
-.half{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:2px}
+.half{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));padding:1px}
 .hTile .half:first-child{border-right:2px solid #555}
 .vTile .half:first-child{border-bottom:2px solid #555}
-.dot{width:7px;height:7px;border-radius:50%;margin:auto;box-shadow:inset 0 -1px 2px #0008}
-.c1 .dot{background:radial-gradient(circle at 35% 35%,#ff8a80,#c62828);width:10px;height:10px}
-.c2 .dot{background:radial-gradient(circle at 35% 35%,#82b1ff,#1565c0)}
-.c3 .dot{background:radial-gradient(circle at 35% 35%,#69f0ae,#2e7d32)}
-.c4 .dot{background:radial-gradient(circle at 35% 35%,#ffd54f,#e65100)}
-.c5 .dot{background:radial-gradient(circle at 35% 35%,#ea80fc,#6a1b9a)}
-.c6 .dot{background:radial-gradient(circle at 35% 35%,#80deea,#00695c)}
-.pin{position:absolute;top:50%;left:50%;width:7px;height:7px;background:radial-gradient(circle at 35% 35%,#fff,#8d6e00);border:1px solid #8a6d2f;border-radius:50%;transform:translate(-50%,-50%);z-index:2}
+.dot{width:5px;height:5px;border-radius:50%;margin:auto;background:#111}
+.c1 .dot{background:#c62828;width:8px;height:8px}
+.pin{position:absolute;top:50%;left:50%;width:6px;height:6px;background:#b8860b;border-radius:50%;transform:translate(-50%,-50%);z-index:2}
 .ghost{opacity:.6;border:3px dashed #f6c945;animation:glow .7s infinite alternate;z-index:3}
 @keyframes glow{from{box-shadow:0 0 4px #f6c945}to{box-shadow:0 0 22px #f6c945}}
 #hand,#compHand{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0;min-height:50px}
@@ -30,9 +25,9 @@
 #hand .ok{box-shadow:0 0 18px #f6c945;transform:translateY(-6px)}
 #hand .sel{outline:4px solid #22c55e;transform:translateY(-10px)}
 #hand .no{opacity:.5}
-button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px 28px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px;box-shadow:0 3px 8px #0008}
+button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px 28px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px}
 #msg{font-size:19px;min-height:26px;color:#ffe29a;font-weight:bold;margin:6px}
-.back{width:26px;height:42px;background:linear-gradient(145deg,#a8431f,#7c2d12);border:2px solid #f6c945;border-radius:7px;display:inline-block;margin:2px;box-shadow:0 2px 4px #0008}
+.back{width:26px;height:42px;background:linear-gradient(145deg,#a8431f,#7c2d12);border:2px solid #f6c945;border-radius:7px;display:inline-block;margin:2px}
 p{margin:5px}
 .score{background:#0006;border:2px solid #f6c945;border-radius:20px;padding:3px 14px;font-weight:bold;color:#ffe29a}
 #timer{font-size:20px;font-weight:bold;color:#fff;background:#b91c1c;border-radius:50%;width:44px;height:44px;line-height:44px;display:none;margin:auto}
