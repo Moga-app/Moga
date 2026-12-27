@@ -48,7 +48,8 @@ button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px 20px;bo
 .back{width:26px;height:42px;background:linear-gradient(145deg,#a8431f,#7c2d12);border:2px solid #f6c945;border-radius:7px;display:inline-block;margin:2px}
 p{margin:5px}
 .score{background:#0006;border:2px solid #f6c945;border-radius:20px;padding:3px 14px;font-weight:bold;color:#ffe29a}
-#timer{font-size:20px;font-weight:bold;color:#fff;background:#b91c1c;border-radius:50%;width:44px;height:44px;line-height:44px;display:none;margin:auto}
+#timerWrap{height:48px;display:flex;align-items:center;justify-content:center}
+#timer{font-size:20px;font-weight:bold;color:#fff;background:#b91c1c;border-radius:50%;width:44px;height:44px;line-height:44px;visibility:hidden}
 #soundBtn,#gameBtn{padding:8px 14px;font-size:18px}
 .avatar{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef3c7,#d4a017);border:3px solid #8a6d2f;font-size:22px;vertical-align:middle;filter:grayscale(1);opacity:.45;transition:all .3s}
 .avatar.on{filter:none;opacity:1;border-color:#f6c945;box-shadow:0 0 18px #f6c945;transform:scale(1.15)}
@@ -65,7 +66,7 @@ p{margin:5px}
 <div class="side" id="rightSide" style="display:none"><span class="avatar" id="avRight">🦊</span><div class="sideLabel" id="rightLabel"></div><div id="rightHand"></div></div>
 </div>
 <p id="msg"></p>
-<div id="timer">30</div>
+<div id="timerWrap"><div id="timer">30</div></div>
 <p id="myLabel"><span class="avatar" id="avMe">👑</span> <span id="myCount"></span> <span class="score" id="myScore">0 / 101</span> <button id="soundBtn" onclick="toggleTimerSound()">🔊</button><button id="gameBtn" onclick="toggleGameSound()">🎵</button></p>
 <div id="hand"></div>
 <div id="modeBtns">
@@ -112,14 +113,16 @@ seatMenu.style.display='none';renderSeats()}
 function beep(freq,dur,type,vol){
 try{
 audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+if(audioCtx.state=='suspended')audioCtx.resume();
 let o=audioCtx.createOscillator(),g=audioCtx.createGain();
 o.type=type||'sine';o.frequency.value=freq;
 g.gain.setValueAtTime(vol||.2,audioCtx.currentTime);
 g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
 o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
-function sndPlace(){if(!gameSound)return;beep(340,.07,'sine',.3);setTimeout(()=>beep(190,.09,'sine',.25),35)}
-function sndDraw(){if(!gameSound)return;beep(500,.08,'sine',.15);setTimeout(()=>beep(750,.1,'sine',.15),70)}
-function sndTick(){if(timerSound)beep(1000,.07,'sine',.18)}
+document.addEventListener('pointerdown',()=>{try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}});
+function sndPlace(){if(!gameSound)return;beep(340,.08,'sine',.45);setTimeout(()=>beep(190,.1,'sine',.4),35)}
+function sndDraw(){if(!gameSound)return;beep(500,.08,'sine',.25);setTimeout(()=>beep(750,.1,'sine',.25),70)}
+function sndTick(){if(timerSound)beep(1000,.07,'sine',.25)}
 function toggleTimerSound(){timerSound=!timerSound;soundBtn.textContent=timerSound?'🔊':'🔇'}
 function toggleGameSound(){gameSound=!gameSound;gameBtn.textContent=gameSound?'🎵':'🔕'}
 const PIPS={0:[],1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
@@ -240,11 +243,11 @@ if(bone.length){msg.textContent='ما معاكش لعب، اسحب من البن
 msg.textContent='ما معاكش لعب، الدور عدى ⏭️';
 passes++;setTimeout(()=>{if(!over&&turn==0)nextTurn()},900);return}
 msg.textContent='';
-timeLeft=30;timer.textContent=timeLeft;timer.style.display='block';
+timeLeft=30;timer.textContent=timeLeft;timer.style.visibility='visible';
 timerInt=setInterval(()=>{timeLeft--;timer.textContent=timeLeft;
 if(timeLeft<=5&&timeLeft>0)sndTick();
 if(timeLeft<=0){stopTimer();autoPlayMe()}},1000)}
-function stopTimer(){clearInterval(timerInt);timer.style.display='none'}
+function stopTimer(){clearInterval(timerInt);timer.style.visibility='hidden'}
 function compPlay(p){
 if(over||turn!=p)return;
 let i=hands[p].findIndex(canPlay);
