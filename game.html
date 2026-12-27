@@ -1,21 +1,21 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دومينو</title>
 <style>
-*{box-sizing:border-box;font-family:Tahoma}body{margin:0;background:radial-gradient(circle at 50% 0,#166534,#052e16);color:#fff;padding:6px 6px 90px;text-align:center}
-body.four{padding:4px 4px 90px}
-#seats{position:sticky;top:0;z-index:30;display:flex;justify-content:center;gap:5px;background:#052e16;border:2px solid #d4a017;border-radius:16px;padding:4px;margin-bottom:4px}
-.seat{cursor:pointer;text-align:center;width:38px}
-.seat .avatar{width:32px;height:32px;font-size:17px;filter:none;opacity:1}
-.seat .mic{font-size:12px;line-height:1}
-.seat .sname{font-size:9px;color:#ffe29a}
+*{box-sizing:border-box;font-family:Tahoma}body{margin:0;background:radial-gradient(circle at 50% 0,#166534,#052e16);color:#fff;padding:10px;text-align:center}
+body.four{padding:4px}
+#seats{display:flex;justify-content:center;gap:6px;background:#0007;border:2px solid #d4a017;border-radius:16px;padding:6px 4px;margin-bottom:6px}
+.seat{cursor:pointer;text-align:center;width:40px}
+.seat .avatar{width:36px;height:36px;font-size:19px;filter:none;opacity:1}
+.seat .mic{font-size:14px;line-height:1}
+.seat .sname{font-size:10px;color:#ffe29a}
 .seat.empty .avatar{filter:grayscale(1);opacity:.4}
 .seat.muted .mic{color:#f87171}
 #seatMenu{display:none;background:#000a;border:2px solid #f6c945;border-radius:14px;padding:6px;margin-bottom:6px}
 #seatMenu button{padding:8px 14px;font-size:14px}
-#wrap{display:flex;gap:6px;direction:ltr;align-items:flex-start}
+#wrap{display:flex;gap:6px;direction:ltr;align-items:stretch}
 body.four #wrap{gap:3px}
 #bank{width:46px;background:radial-gradient(circle at 50% 30%,#14532d,#052e16);border:3px solid #d4a017;border-radius:18px;padding:8px 4px;cursor:pointer;color:#ffe29a;font-weight:bold}
 #bank .back{display:block;margin:3px auto}
-#board{flex:1;position:relative;background:radial-gradient(ellipse at center,#1a7a3c,#0b3d20 75%);border:3px solid #d4a017;border-radius:18px;direction:ltr;box-shadow:inset 0 0 40px #000a;overflow:hidden}
+#board{flex:1;position:relative;background:radial-gradient(ellipse at center,#1a7a3c,#0b3d20 75%);border:3px solid #d4a017;border-radius:18px;min-height:42dvh;direction:ltr;box-shadow:inset 0 0 40px #000a;overflow:hidden}
 #snake{position:absolute;left:50%;margin-left:-182px;top:8px;width:364px;height:286px;transform-origin:top center}
 .tile{background:#fffdf5;border-radius:7px;border:2px solid #8a6d2f;cursor:pointer;position:absolute;overflow:hidden}
 .hTile{display:flex}.vTile{display:flex;flex-direction:column}
@@ -27,35 +27,33 @@ body.four #wrap{gap:3px}
 .pin{position:absolute;top:50%;left:50%;width:7px;height:7px;background:#b8860b;border-radius:50%;transform:translate(-50%,-50%);z-index:2}
 .ghost{opacity:.6;border:3px dashed #f6c945;animation:glow .7s infinite alternate;z-index:3}
 @keyframes glow{from{box-shadow:0 0 4px #f6c945}to{box-shadow:0 0 22px #f6c945}}
-#hand,#topHand{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0;min-height:40px}
-body.four #topHand{min-height:34px;margin:3px 0;gap:4px}
-body.four #topHand .back{width:20px;height:32px}
-#hand .tile,#topHand .tile{position:relative;width:38px;height:74px;display:flex;flex-direction:column}
-#topHand .tile{width:30px;height:58px;cursor:default}
+#hand,#topHand{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0;min-height:50px}
+body.four #topHand{min-height:38px;margin:4px 0;gap:4px}
+body.four #topHand .back{width:22px;height:36px}
+#hand .tile,#topHand .tile{position:relative;width:40px;height:80px;display:flex;flex-direction:column}
+#topHand .tile{width:32px;height:64px;cursor:default}
 #hand .half:first-child,#topHand .half:first-child{border-bottom:2px solid #555}
 #hand .dot{width:9px;height:9px}
 #hand .c1 .dot{width:13px;height:13px}
 #hand .ok{box-shadow:0 0 18px #f6c945;transform:translateY(-6px)}
 #hand .sel{outline:4px solid #22c55e;transform:translateY(-10px)}
 #hand .no{opacity:.5}
-.side{width:32px;display:flex;flex-direction:column;align-items:center;gap:2px}
-#leftHand,#rightHand{display:flex;flex-direction:column;align-items:center}
-.side .back{width:22px;height:34px;margin:-8px 0;display:block}
-.side .tile{position:relative;width:26px;height:48px;display:flex;flex-direction:column;cursor:default;margin:-12px 0}
+.side{width:32px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.side .back{width:22px;height:34px;margin:-7px 0;display:block}
+.side .tile{position:relative;width:26px;height:48px;display:flex;flex-direction:column;cursor:default;margin:-11px 0}
 .side .half:first-child{border-bottom:2px solid #555}
-.sideLabel{font-size:11px;font-weight:bold;color:#ffe29a;line-height:1.2}
+.sideLabel{font-size:12px;font-weight:bold;color:#ffe29a}
 button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px}
-#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:20;background:#000c;border:2px solid #f6c945;border-radius:25px;padding:8px 18px;font-size:19px;color:#ffe29a;font-weight:bold;white-space:nowrap;pointer-events:none}
-#msg:empty{display:none}
+#msg{font-size:19px;min-height:26px;color:#ffe29a;font-weight:bold;margin:6px}
 .back{width:26px;height:42px;background:linear-gradient(145deg,#a8431f,#7c2d12);border:2px solid #f6c945;border-radius:7px;display:inline-block;margin:2px}
-p{margin:3px}
+p{margin:5px}
 .score{background:#0006;border:2px solid #f6c945;border-radius:20px;padding:3px 14px;font-weight:bold;color:#ffe29a}
-#timer{position:fixed;left:50%;transform:translateX(-50%);bottom:205px;z-index:20;font-size:20px;font-weight:bold;color:#fff;background:#b91c1c;border:2px solid #fff;border-radius:50%;width:44px;height:44px;line-height:42px;visibility:hidden;pointer-events:none}
-#mainBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:21;font-size:19px;padding:15px 30px;box-shadow:0 4px 18px #000}
-#soundBtn,#gameBtn{padding:6px 12px;font-size:15px}
-.avatar{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef3c7,#d4a017);border:3px solid #8a6d2f;font-size:20px;vertical-align:middle;filter:grayscale(1);opacity:.45;transition:all .3s}
-.avatar.on{filter:none;opacity:1;border-color:#f6c945;box-shadow:0 0 18px #f6c945;transform:scale(1.12)}
-.side .avatar{width:30px;height:30px;font-size:16px}
+#timerWrap{height:48px;display:flex;align-items:center;justify-content:center}
+#timer{font-size:20px;font-weight:bold;color:#fff;background:#b91c1c;border-radius:50%;width:44px;height:44px;line-height:44px;visibility:hidden}
+#soundBtn,#gameBtn{padding:8px 14px;font-size:18px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef3c7,#d4a017);border:3px solid #8a6d2f;font-size:22px;vertical-align:middle;filter:grayscale(1);opacity:.45;transition:all .3s}
+.avatar.on{filter:none;opacity:1;border-color:#f6c945;box-shadow:0 0 18px #f6c945;transform:scale(1.15)}
+.side .avatar{width:34px;height:34px;font-size:18px}
 </style></head><body>
 <div id="seats"></div>
 <div id="seatMenu"></div>
@@ -67,8 +65,8 @@ p{margin:3px}
 <div id="board"><div id="snake"></div></div>
 <div class="side" id="rightSide" style="display:none"><span class="avatar" id="avRight">🦊</span><div class="sideLabel" id="rightLabel"></div><div id="rightHand"></div></div>
 </div>
-<div id="msg"></div>
-<div id="timer">30</div>
+<p id="msg"></p>
+<div id="timerWrap"><div id="timer">30</div></div>
 <p id="myLabel"><span class="avatar" id="avMe">👑</span> <span id="myCount"></span> <span class="score" id="myScore">0 / 101</span> <button id="soundBtn" onclick="toggleTimerSound()">🔊</button><button id="gameBtn" onclick="toggleGameSound()">🎵</button></p>
 <div id="hand"></div>
 <div id="modeBtns">
@@ -117,14 +115,14 @@ try{
 audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
 if(audioCtx.state=='suspended')audioCtx.resume();
 let o=audioCtx.createOscillator(),g=audioCtx.createGain();
-o.type=type||'triangle';o.frequency.value=freq;
-g.gain.setValueAtTime(vol||.5,audioCtx.currentTime);
+o.type=type||'sine';o.frequency.value=freq;
+g.gain.setValueAtTime(vol||.2,audioCtx.currentTime);
 g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
 o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
 document.addEventListener('pointerdown',()=>{try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}});
-function sndPlace(){if(!gameSound)return;beep(340,.09,'triangle',.95);setTimeout(()=>beep(190,.11,'triangle',.9),35)}
-function sndDraw(){if(!gameSound)return;beep(500,.09,'triangle',.6);setTimeout(()=>beep(750,.11,'triangle',.6),70)}
-function sndTick(){if(timerSound)beep(1000,.08,'triangle',.6)}
+function sndPlace(){if(!gameSound)return;beep(340,.08,'sine',.45);setTimeout(()=>beep(190,.1,'sine',.4),35)}
+function sndDraw(){if(!gameSound)return;beep(500,.08,'sine',.25);setTimeout(()=>beep(750,.1,'sine',.25),70)}
+function sndTick(){if(timerSound)beep(1000,.07,'sine',.25)}
 function toggleTimerSound(){timerSound=!timerSound;soundBtn.textContent=timerSound?'🔊':'🔇'}
 function toggleGameSound(){gameSound=!gameSound;gameBtn.textContent=gameSound?'🎵':'🔕'}
 const PIPS={0:[],1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
@@ -182,7 +180,7 @@ html+=tileDiv(compute(rightEnd,e[1],outR,false),'R')}
 snake.innerHTML=html;
 let scale=(board.clientWidth-(N==4?6:14))/364;
 snake.style.transform=`scale(${scale})`;
-board.style.height=(286*scale+16)+'px';
+board.style.height=(286*scale+20)+'px';
 bank.style.display=N==2?'block':'none';
 bankPile.innerHTML=bone.slice(0,5).map(()=>'<span class="back"></span>').join('');
 boneCount.textContent=bone.length;
