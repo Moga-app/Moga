@@ -2,16 +2,19 @@
 <style>
 *{box-sizing:border-box;font-family:Tahoma}body{margin:0;background:radial-gradient(circle at 50% 0,#14532d,#052e16);color:#fff;padding:12px;text-align:center}
 h1{color:#f6c945;margin:4px;font-size:26px}
-#board{background:#0b3d20;border:3px solid #b8860b;border-radius:18px;padding:12px 8px;min-height:190px;direction:ltr;box-shadow:inset 0 0 30px #0008}
-.bRow{display:flex;gap:4px;justify-content:flex-start;align-items:center;margin:5px 0;min-height:58px}
-.bRow.rev{flex-direction:row-reverse}
-.tile{background:linear-gradient(#fff,#ddd);color:#000;border-radius:8px;padding:6px 4px;font-weight:900;font-size:16px;min-width:36px;border:2px solid #b8860b;cursor:pointer;direction:ltr}
+#board{background:#0b3d20;border:3px solid #b8860b;border-radius:18px;padding:12px 6px;min-height:200px;direction:ltr;box-shadow:inset 0 0 30px #0008}
+.bRow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:center;margin:5px 0;min-height:58px}
+.tile{background:linear-gradient(#fff,#ddd);color:#000;border-radius:8px;padding:6px 4px;font-weight:900;font-size:16px;border:2px solid #b8860b;cursor:pointer;direction:ltr;text-align:center}
 .tile small{display:block;border-top:2px solid #999;font-size:16px}
-.hTile{display:flex;align-items:center;gap:5px;padding:9px 6px;min-width:60px;justify-content:center}
+.hTile{display:flex;align-items:center;gap:5px;padding:10px 4px;justify-content:center;width:100%}
 .hTile small{display:inline;border-top:0;border-left:2px solid #999;padding-left:5px}
+.vTile{width:42px;margin:auto}
+.ghost{background:#f6c94533;border:3px dashed #f6c945;color:#ffe29a;animation:glow .7s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 4px #f6c945}to{box-shadow:0 0 22px #f6c945}}
 #hand{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 #hand .tile{font-size:21px;min-width:48px;padding:10px 5px}
 #hand .tile.ok{box-shadow:0 0 16px #f6c945;transform:translateY(-6px)}
+#hand .tile.sel{outline:4px solid #22c55e;transform:translateY(-10px)}
 #hand .tile.no{opacity:.45}
 button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px 26px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin:5px}
 #msg{font-size:18px;min-height:28px;color:#ffe29a;font-weight:bold;margin:8px}
@@ -23,7 +26,6 @@ p{margin:6px}
 <div id="compHand"></div>
 <div id="board"></div>
 <p id="msg"></p>
-<div id="choice"></div>
 <p>إيدك 👑 <span id="myCount"></span> &nbsp; البنك: <b id="boneCount"></b></p>
 <div id="hand"></div>
 <button id="drawBtn" onclick="drawTile()">اسحب من البنك 🎲</button>
@@ -43,22 +45,33 @@ else{turn='me';msg.textContent='مفيش دوبل، العب أي قطعة'}
 draw();if(turn=='comp')setTimeout(compPlay,1100)}
 function ends(){return chain.length?[chain[0][0],chain[chain.length-1][1]]:[null,null]}
 function canPlay(t){if(!chain.length)return true;let e=ends();return t.includes(e[0])||t.includes(e[1])}
+function tileHTML(t,rev,ghostSide){
+let v=rev?[t[1],t[0]]:t;
+let cls='tile '+(t[0]==t[1]?'vTile':'hTile')+(ghostSide?' ghost':'');
+let click=ghostSide?` onclick="putMe('${ghostSide}')"`:'';
+return `<div class="${cls}"${click}>${v[0]}<small>${v[1]}</small></div>`}
 function boardHTML(){
+let items=chain.map(t=>({t:t,g:null}));
+if(pending!==null&&chain.length){
+let t=me[pending],e=ends();
+let orientedL=t[1]==e[0]?t:[t[1],t[0]];
+let orientedR=t[0]==e[1]?t:[t[1],t[0]];
+if(t.includes(e[0]))items.unshift({t:orientedL,g:'L'});
+if(t.includes(e[1]))items.push({t:orientedR,g:'R'})}
 let per=5,rows=[];
-for(let i=0;i<chain.length;i+=per)rows.push(chain.slice(i,i+per));
+for(let i=0;i<items.length;i+=per)rows.push(items.slice(i,i+per));
 return rows.map((row,r)=>{
 let rev=r%2==1;
-let tiles=row.map(t=>{
-let v=rev?[t[1],t[0]]:t;
-return `<div class="tile ${t[0]==t[1]?'':'hTile'}">${v[0]}<small>${v[1]}</small></div>`}).join('');
-return `<div class="bRow ${rev?'rev':''}">${tiles}</div>`}).join('')}
+let cells=row.map((it,i)=>{
+let col=rev?(per-i):(i+1);
+return `<div style="grid-column:${col}">${tileHTML(it.t,rev,it.g)}</div>`}).join('');
+return `<div class="bRow">${cells}</div>`}).join('')}
 function draw(){
 board.innerHTML=boardHTML();
 compHand.innerHTML=comp.map(()=>'<span class="back"></span>').join('');
 compCount.textContent='('+comp.length+')';myCount.textContent='('+me.length+')';boneCount.textContent=bone.length;
-hand.innerHTML=me.map((t,i)=>`<div class="tile ${turn=='me'&&!over&&canPlay(t)?'ok':'no'}" onclick="playMe(${i})">${t[0]}<small>${t[1]}</small></div>`).join('');
-drawBtn.style.display=(turn=='me'&&!over&&!me.some(canPlay)&&bone.length)?'inline-block':'none';
-choice.innerHTML=pending!==null?`<button onclick="putMe('L')">حط شمال ⬅️</button><button onclick="putMe('R')">حط يمين ➡️</button>`:''}
+hand.innerHTML=me.map((t,i)=>`<div class="tile ${pending===i?'sel':turn=='me'&&!over&&canPlay(t)?'ok':'no'}" onclick="playMe(${i})">${t[0]}<small>${t[1]}</small></div>`).join('');
+drawBtn.style.display=(turn=='me'&&!over&&!me.some(canPlay)&&bone.length)?'inline-block':'none'}
 function put(handArr,i,side){
 let t=handArr.splice(i,1)[0];
 if(!chain.length){chain=[t];return}
@@ -68,10 +81,10 @@ else{chain.push(t[0]==e[1]?t:[t[1],t[0]])}}
 function playMe(i){
 if(over||turn!='me')return;
 if(!canPlay(me[i])){msg.textContent='القطعة دي ما تنفعش هنا 🙅';return}
-let e=ends(),t=me[i];
-if(chain.length&&t.includes(e[0])&&t.includes(e[1])&&e[0]!=e[1]){pending=i;msg.textContent='تحطها فين؟';draw();return}
-put(me,i,chain.length&&t.includes(e[0])&&!t.includes(e[1])?'L':'R');
-afterMove('me')}
+if(!chain.length){put(me,i,'R');afterMove('me');return}
+pending=pending===i?null:i;
+msg.textContent=pending===null?'دورك يا بطل 👑':'المس المكان المنور ✨';
+draw()}
 function putMe(side){let i=pending;pending=null;put(me,i,side);afterMove('me')}
 function drawTile(){
 if(over||turn!='me'||!bone.length)return;
