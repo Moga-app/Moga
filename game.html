@@ -4,8 +4,8 @@
 #wrap{display:flex;gap:6px;direction:ltr;align-items:stretch}
 #bank{width:46px;background:#0b3d20;border:3px solid #b8860b;border-radius:18px;padding:8px 4px;cursor:pointer;color:#ffe29a;font-weight:bold}
 #bank .back{display:block;margin:3px auto}
-#board{flex:1;background:#0b3d20;border:3px solid #b8860b;border-radius:18px;padding:8px 2px;min-height:42dvh;direction:ltr;box-shadow:inset 0 0 30px #0008;overflow:hidden}
-#snake{position:relative;width:360px;margin:auto;transform-origin:top center}
+#board{flex:1;position:relative;background:#0b3d20;border:3px solid #b8860b;border-radius:18px;min-height:42dvh;direction:ltr;box-shadow:inset 0 0 30px #0008;overflow:hidden}
+#snake{position:absolute;left:50%;top:8px;width:360px;height:230px;transform-origin:top center}
 .tile{background:linear-gradient(#fff,#e8e2d4);border-radius:6px;border:2px solid #b8860b;cursor:pointer;position:absolute}
 .hTile{display:flex}.vTile{display:flex;flex-direction:column}
 .half{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:2px}
@@ -80,9 +80,8 @@ let outL=t[0]==e[0]?t[1]:t[0],outR=t[0]==e[1]?t[1]:t[0];
 html+=tileDiv(posOf(leftIdx-1,[outL,e[0]]),'L');
 html+=tileDiv(posOf(rightIdx+1,[e[1],outR]),'R')}
 snake.innerHTML=html;
-snake.style.height='230px';
-let scale=Math.min(1,(board.clientWidth-4)/360);
-snake.style.transform=`scale(${scale})`;
+let scale=(board.clientWidth-14)/360;
+snake.style.transform=`translateX(-50%) scale(${scale})`;
 board.style.height=(230*scale+20)+'px';
 bankPile.innerHTML=bone.slice(0,5).map(()=>'<span class="back"></span>').join('');
 boneCount.textContent=bone.length;
