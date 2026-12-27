@@ -43,6 +43,7 @@ body.four #topHand .back{width:22px;height:36px}
 .side .tile{position:relative;width:26px;height:48px;display:flex;flex-direction:column;cursor:default;margin:-11px 0}
 .side .half:first-child{border-bottom:2px solid #555}
 .sideLabel{font-size:12px;font-weight:bold;color:#ffe29a}
+.side .score{display:inline-block;padding:2px 9px;margin-top:2px}
 button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px}
 #msg{font-size:19px;min-height:26px;color:#ffe29a;font-weight:bold;margin:6px}
 .back{width:26px;height:42px;background:linear-gradient(145deg,#a8431f,#7c2d12);border:2px solid #f6c945;border-radius:7px;display:inline-block;margin:2px}
@@ -195,8 +196,8 @@ leftSide.style.display=N==4?'flex':'none';
 if(N==4){
 rightHand.innerHTML=reveal?faceTiles(hands[1]):backTiles(hands[1]);
 leftHand.innerHTML=reveal?faceTiles(hands[3]):backTiles(hands[3]);
-rightLabel.innerHTML='('+hands[1].length+')<br>'+scoreOf(1)+' / 101';
-leftLabel.innerHTML='('+hands[3].length+')<br>'+scoreOf(3)+' / 101';
+rightLabel.innerHTML='('+hands[1].length+')<br><span class="score">'+scoreOf(1)+'</span>';
+leftLabel.innerHTML='('+hands[3].length+')<br><span class="score">'+scoreOf(3)+'</span>';
 avRight.className='avatar'+(turn==1&&!over?' on':'');
 avLeft.className='avatar'+(turn==3&&!over?' on':'')}
 myCount.textContent='('+hands[0].length+')';
