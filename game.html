@@ -2,6 +2,15 @@
 <style>
 *{box-sizing:border-box;font-family:Tahoma}body{margin:0;background:radial-gradient(circle at 50% 0,#166534,#052e16);color:#fff;padding:10px;text-align:center}
 body.four{padding:4px}
+#seats{display:flex;justify-content:center;gap:6px;background:#0007;border:2px solid #d4a017;border-radius:16px;padding:6px 4px;margin-bottom:6px}
+.seat{cursor:pointer;text-align:center;width:40px}
+.seat .avatar{width:36px;height:36px;font-size:19px;filter:none;opacity:1}
+.seat .mic{font-size:14px;line-height:1}
+.seat .sname{font-size:10px;color:#ffe29a}
+.seat.empty .avatar{filter:grayscale(1);opacity:.4}
+.seat.muted .mic{color:#f87171}
+#seatMenu{display:none;background:#000a;border:2px solid #f6c945;border-radius:14px;padding:6px;margin-bottom:6px}
+#seatMenu button{padding:8px 14px;font-size:14px}
 #wrap{display:flex;gap:6px;direction:ltr;align-items:stretch}
 body.four #wrap{gap:3px}
 #bank{width:46px;background:radial-gradient(circle at 50% 30%,#14532d,#052e16);border:3px solid #d4a017;border-radius:18px;padding:8px 4px;cursor:pointer;color:#ffe29a;font-weight:bold}
@@ -30,8 +39,8 @@ body.four #topHand .back{width:22px;height:36px}
 #hand .sel{outline:4px solid #22c55e;transform:translateY(-10px)}
 #hand .no{opacity:.5}
 .side{width:32px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.side .back{width:22px;height:34px;margin:1px}
-.side .tile{position:relative;width:26px;height:48px;display:flex;flex-direction:column;cursor:default}
+.side .back{width:22px;height:34px;margin:-7px 0;display:block}
+.side .tile{position:relative;width:26px;height:48px;display:flex;flex-direction:column;cursor:default;margin:-11px 0}
 .side .half:first-child{border-bottom:2px solid #555}
 .sideLabel{font-size:12px;font-weight:bold;color:#ffe29a}
 button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px}
@@ -45,6 +54,8 @@ p{margin:5px}
 .avatar.on{filter:none;opacity:1;border-color:#f6c945;box-shadow:0 0 18px #f6c945;transform:scale(1.15)}
 .side .avatar{width:34px;height:34px;font-size:18px}
 </style></head><body>
+<div id="seats"></div>
+<div id="seatMenu"></div>
 <p id="topLabel"><span class="avatar" id="avTop">🤖</span> <span id="topCount"></span> <span class="score" id="topScore">0 / 101</span></p>
 <div id="topHand"></div>
 <div id="wrap">
@@ -68,6 +79,36 @@ let hands=[[],[]],bone=[],chain=[],placed=[],leftEnd=null,rightEnd=null,turn=0,p
 let mode='2',N=2,scores=[0,0,0,0],teamScores=[0,0],lastWinner=null;
 let reveal=false,state='wait',timeLeft=30,timerInt=null;
 let timerSound=true,gameSound=true,audioCtx=null;
+let seatList=[
+{e:'👑',name:'أنت',mic:true,st:'ok'},
+{e:'🦊',name:'اليمين',mic:true,st:'ok'},
+{e:'🤖',name:'اللي فوق',mic:true,st:'ok'},
+{e:'🐺',name:'الشمال',mic:true,st:'ok'},
+{e:'😎',name:'متفرج',mic:false,st:'ok'},
+{e:'🦁',name:'متفرج',mic:false,st:'ok'},
+{e:'➕',name:'فاضي',mic:false,st:'empty'},
+{e:'➕',name:'فاضي',mic:false,st:'empty'}];
+let selSeat=null;
+function renderSeats(){
+seats.innerHTML=seatList.map((s,i)=>`<div class="seat ${s.st=='empty'?'empty':''} ${!s.mic?'muted':''}" onclick="seatClick(${i})"><span class="avatar">${s.st=='banned'?'🚫':s.e}</span><div class="mic">${s.st=='empty'||s.st=='banned'?'':s.mic?'🎤':'🔇'}</div><div class="sname">${s.st=='banned'?'محظور':s.name}</div></div>`).join('')}
+function seatClick(i){
+let s=seatList[i];
+if(i==0){s.mic=!s.mic;renderSeats();return}
+if(s.st=='empty'){s.e='👤';s.name='ضيف';s.st='ok';s.mic=false;renderSeats();return}
+if(s.st=='banned')return;
+selSeat=i;
+seatMenu.style.display='block';
+seatMenu.innerHTML=`<b>${s.e} ${s.name}</b><br>
+<button onclick="seatAct('mute')">${s.mic?'🔇 كتم':'🎤 فك الكتم'}</button>
+<button onclick="seatAct('kick')">👢 طرد</button>
+<button onclick="seatAct('ban')">🚫 حظر</button>
+<button onclick="seatMenu.style.display='none'">إلغاء</button>`}
+function seatAct(a){
+let s=seatList[selSeat];
+if(a=='mute')s.mic=!s.mic;
+if(a=='kick'){s.e='➕';s.name='فاضي';s.st='empty';s.mic=false}
+if(a=='ban'){s.st='banned';s.mic=false}
+seatMenu.style.display='none';renderSeats()}
 function beep(freq,dur,type,vol){
 try{
 audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
@@ -181,7 +222,8 @@ function putMe(side){let i=pending;pending=null;place(0,i,side);afterMove(0)}
 function drawTile(){
 if(over||turn!=0||!bone.length||hands[0].some(canPlay))return;
 sndDraw();hands[0].push(bone.pop());draw();
-if(!hands[0].some(canPlay)&&!bone.length){stopTimer();passes++;nextTurn()}}
+if(hands[0].some(canPlay))startTimer();
+else if(!bone.length){passes++;msg.textContent='ما معاكش لعب، الدور عدى ⏭️';setTimeout(nextTurn,900)}}
 function autoPlayMe(){
 if(over||turn!=0)return;
 pending=null;
@@ -192,7 +234,13 @@ let e=ends(),t=hands[0][i];
 place(0,i,chain.length&&t.includes(e[0])&&!t.includes(e[1])?'L':'R');
 afterMove(0)}
 function startTimer(){
-stopTimer();timeLeft=30;timer.textContent=timeLeft;timer.style.display='block';
+stopTimer();
+if(!hands[0].some(canPlay)){
+if(bone.length){msg.textContent='ما معاكش لعب، اسحب من البنك 👈';return}
+msg.textContent='ما معاكش لعب، الدور عدى ⏭️';
+passes++;setTimeout(()=>{if(!over&&turn==0)nextTurn()},900);return}
+msg.textContent='';
+timeLeft=30;timer.textContent=timeLeft;timer.style.display='block';
 timerInt=setInterval(()=>{timeLeft--;timer.textContent=timeLeft;
 if(timeLeft<=5&&timeLeft>0)sndTick();
 if(timeLeft<=0){stopTimer();autoPlayMe()}},1000)}
@@ -252,5 +300,6 @@ pts-=pips(hands[w]);
 endRound(w,pts,'🎉 قفلت، '+(w==0?'أنت كسبت':NAMES[w]+' كسب')+' وخد '+pts+' نقطة');
 return true}
 return false}
+renderSeats();
 draw();
 </script></body></html>
