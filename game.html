@@ -33,68 +33,76 @@ p{margin:5px}
 <button id="drawBtn" onclick="drawTile()">اسحب من البنك 🎲</button>
 <button onclick="start()">لعبة جديدة 🔄</button>
 <script>
-let me=[],comp=[],bone=[],chain=[],turn='me',passes=0,over=false,pending=null;
+let me=[],comp=[],bone=[],chain=[],placed=[],leftEnd=null,rightEnd=null,turn='me',passes=0,over=false,pending=null;
 const PIPS={0:[],1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
 function half(n){let h='';for(let i=1;i<=9;i++)h+=PIPS[n].includes(i)?'<span class="dot"></span>':'<span></span>';return `<div class="half">${h}</div>`}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function start(){
 let all=[];for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)all.push([i,j]);
-shuffle(all);me=all.slice(0,7);comp=all.slice(7,14);bone=all.slice(14);chain=[];passes=0;over=false;pending=null;msg.textContent='';
+shuffle(all);me=all.slice(0,7);comp=all.slice(7,14);bone=all.slice(14);chain=[];placed=[];passes=0;over=false;pending=null;msg.textContent='';
 let best=null,who=null;
 me.forEach(t=>{if(t[0]==t[1]&&(!best||t[0]>best[0])){best=t;who='me'}});
 comp.forEach(t=>{if(t[0]==t[1]&&(!best||t[0]>best[0])){best=t;who='comp'}});
-if(best){chain=[best];(who=='me'?me:comp).splice((who=='me'?me:comp).indexOf(best),1);turn=who=='me'?'comp':'me'}
+if(best){chain=[best];(who=='me'?me:comp).splice((who=='me'?me:comp).indexOf(best),1);turn=who=='me'?'comp':'me';
+placed.push({v:best,left:143,top:0,w:26,h:52,cls:'vTile'});
+leftEnd={x:143,y:26,dir:-1};rightEnd={x:169,y:26,dir:1}}
 else turn='me';
 draw();if(turn=='comp')setTimeout(compPlay,1100)}
 function ends(){return chain.length?[chain[0][0],chain[chain.length-1][1]]:[null,null]}
 function canPlay(t){if(!chain.length)return true;let e=ends();return t.includes(e[0])||t.includes(e[1])}
-function boardHTML(){
-let items=chain.map(t=>({t:t,g:null}));
+function compute(end,conn,out){
+let isDouble=conn==out;
+let need=isDouble?26:52;
+let edgeX=end.x+end.dir*need;
+if(edgeX<0||edgeX>312){
+let cx=end.x+end.dir*13,cy=end.y+13;
+let newDir=-end.dir,newY=end.y+52;
+return{v:[conn,out],left:cx-13,top:cy-26,w:26,h:52,cls:'vTile',newEnd:{x:cx+newDir*13,y:newY,dir:newDir}}}
+if(isDouble){
+let cx=end.x+end.dir*13;
+return{v:[conn,out],left:cx-13,top:end.y-26,w:26,h:52,cls:'vTile',newEnd:{x:cx+end.dir*13,y:end.y,dir:end.dir}}}
+let cx=end.x+end.dir*26;
+return{v:end.dir==1?[conn,out]:[out,conn],left:cx-26,top:end.y-13,w:52,h:26,cls:'hTile',newEnd:{x:cx+end.dir*26,y:end.y,dir:end.dir}}}
+function tileDiv(p,ghostSide){
+let click=ghostSide?` onclick="putMe('${ghostSide}')"`:'';
+return `<div class="tile ${p.cls}${ghostSide?' ghost':''}"${click} style="left:${p.left}px;top:${p.top}px;width:${p.w}px;height:${p.h}px">${half(p.v[0])}${half(p.v[1])}<span class="pin"></span></div>`}
+function draw(){
+let html=placed.map(p=>tileDiv(p,null)).join('');
+let maxY=placed.reduce((m,p)=>Math.max(m,p.top+p.h),52);
 if(pending!==null&&chain.length){
 let t=me[pending],e=ends();
-if(t.includes(e[0]))items.unshift({t:t[1]==e[0]?t:[t[1],t[0]],g:'L'});
-if(t.includes(e[1]))items.push({t:t[0]==e[1]?t:[t[1],t[0]],g:'R'})}
-let html='',row=0,pos=0,dir=1;
-items.forEach(it=>{
-let t=it.t,left,top,w,h,cls,v=t;
-if(pos<5){
-let cx=dir==1?52+pos*52:260-pos*52;
-let cy=26+row*52;
-if(t[0]==t[1]){w=26;h=52;left=cx-13;top=cy-26;cls='vTile'}
-else{w=52;h=26;left=cx-26;top=cy-13;cls='hTile';if(dir==-1)v=[t[1],t[0]]}
-pos++;
-}else{
-w=26;h=52;cls='vTile';
-left=dir==1?286:0;
-top=26+row*52-13;
-row++;dir=-dir;pos=0;
-}
-let click=it.g?` onclick="putMe('${it.g}')"`:'';
-html+=`<div class="tile ${cls}${it.g?' ghost':''}"${click} style="left:${left}px;top:${top}px;width:${w}px;height:${h}px">${half(v[0])}${half(v[1])}<span class="pin"></span></div>`});
-let rows=row+1;
-snake.style.height=(rows*52+26)+'px';
-return html}
-function draw(){
-snake.innerHTML=boardHTML();
+if(t.includes(e[0])){let g=compute(leftEnd,e[0],t[0]==e[0]?t[1]:t[0]);html+=tileDiv(g,'L');maxY=Math.max(maxY,g.top+g.h)}
+if(t.includes(e[1])){let g=compute(rightEnd,e[1],t[0]==e[1]?t[1]:t[0]);html+=tileDiv(g,'R');maxY=Math.max(maxY,g.top+g.h)}}
+snake.innerHTML=html;
+snake.style.height=(maxY+14)+'px';
 let scale=Math.min(1.15,(board.clientWidth-8)/312);
 snake.style.transform=`scale(${scale})`;
-board.style.height=(parseFloat(snake.style.height)*scale+24)+'px';
+board.style.height=((maxY+14)*scale+24)+'px';
 compHand.innerHTML=comp.map(()=>'<span class="back"></span>').join('');
 compCount.textContent='('+comp.length+')';myCount.textContent='('+me.length+')';boneCount.textContent=bone.length;
 hand.innerHTML=me.map((t,i)=>`<div class="tile ${pending===i?'sel':turn=='me'&&!over&&canPlay(t)?'ok':'no'}" onclick="playMe(${i})">${half(t[0])}${half(t[1])}<span class="pin"></span></div>`).join('');
 drawBtn.style.display=(turn=='me'&&!over&&!me.some(canPlay)&&bone.length)?'inline-block':'none'}
-function put(handArr,i,side){
+function place(handArr,i,side){
 let t=handArr.splice(i,1)[0];
-if(!chain.length){chain=[t];return}
+if(!chain.length){
+chain=[t];
+placed.push({v:t,left:130,top:13,w:52,h:26,cls:'hTile'});
+leftEnd={x:130,y:26,dir:-1};rightEnd={x:182,y:26,dir:1};return}
 let e=ends();
-if(side=='L'){chain.unshift(t[1]==e[0]?t:[t[1],t[0]])}
-else{chain.push(t[0]==e[1]?t:[t[1],t[0]])}}
+if(side=='L'){
+let out=t[0]==e[0]?t[1]:t[0];
+let p=compute(leftEnd,e[0],out);placed.push(p);leftEnd=p.newEnd;
+chain.unshift([out,e[0]])}
+else{
+let out=t[0]==e[1]?t[1]:t[0];
+let p=compute(rightEnd,e[1],out);placed.push(p);rightEnd=p.newEnd;
+chain.push([e[1],out])}}
 function playMe(i){
 if(over||turn!='me')return;
 if(!canPlay(me[i]))return;
-if(!chain.length){put(me,i,'R');afterMove('me');return}
+if(!chain.length){place(me,i,'R');afterMove('me');return}
 pending=pending===i?null:i;draw()}
-function putMe(side){let i=pending;pending=null;put(me,i,side);afterMove('me')}
+function putMe(side){let i=pending;pending=null;place(me,i,side);afterMove('me')}
 function drawTile(){
 if(over||turn!='me'||!bone.length)return;
 me.push(bone.pop());draw();
@@ -105,7 +113,7 @@ let i=comp.findIndex(canPlay);
 while(i<0&&bone.length){comp.push(bone.pop());i=comp.findIndex(canPlay)}
 if(i<0){passes++;turn='me';draw();checkEnd();return}
 let e=ends(),t=comp[i];
-put(comp,i,chain.length&&t.includes(e[0])&&!t.includes(e[1])?'L':'R');
+place(comp,i,chain.length&&t.includes(e[0])&&!t.includes(e[1])?'L':'R');
 afterMove('comp')}
 function afterMove(who){
 passes=0;draw();
