@@ -1,21 +1,20 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دومينو</title>
 <style>
 *{box-sizing:border-box;font-family:Tahoma}body{margin:0;background:radial-gradient(circle at 50% 0,#14532d,#052e16);color:#fff;padding:10px;text-align:center}
-#board{background:#0b3d20;border:3px solid #b8860b;border-radius:18px;padding:10px 6px;min-height:46dvh;direction:ltr;box-shadow:inset 0 0 30px #0008}
-.bRow{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;align-items:center;margin:4px 0;min-height:46px}
-.tile{background:linear-gradient(#fff,#e8e2d4);border-radius:7px;border:2px solid #b8860b;cursor:pointer;position:relative;margin:auto}
-.hTile{width:100%;max-width:58px;height:29px;display:flex}
-.vTile{width:29px;height:58px;display:flex;flex-direction:column}
+#board{background:#0b3d20;border:3px solid #b8860b;border-radius:18px;padding:10px 4px;min-height:46dvh;direction:ltr;box-shadow:inset 0 0 30px #0008;overflow:hidden}
+#snake{position:relative;width:312px;margin:auto;transform-origin:top center}
+.tile{background:linear-gradient(#fff,#e8e2d4);border-radius:7px;border:2px solid #b8860b;cursor:pointer;position:absolute}
+.hTile{display:flex}.vTile{display:flex;flex-direction:column}
 .half{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:3px}
 .hTile .half:first-child{border-right:2px solid #222}
 .vTile .half:first-child{border-bottom:2px solid #222}
 .dot{width:6px;height:6px;background:#111;border-radius:50%;margin:auto}
 .pin{position:absolute;top:50%;left:50%;width:7px;height:7px;background:radial-gradient(circle at 35% 35%,#fff,#777);border-radius:50%;transform:translate(-50%,-50%);z-index:2}
-.ghost{opacity:.55;border:3px dashed #f6c945;animation:glow .7s infinite alternate}
+.ghost{opacity:.55;border:3px dashed #f6c945;animation:glow .7s infinite alternate;z-index:3}
 @keyframes glow{from{box-shadow:0 0 4px #f6c945}to{box-shadow:0 0 22px #f6c945}}
 #hand{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
-#hand .tile{width:38px;height:76px;display:flex;flex-direction:column}
-#hand .half:first-child{border-bottom:2px solid #222;border-right:0}
+#hand .tile{position:relative;width:38px;height:76px;display:flex;flex-direction:column}
+#hand .half:first-child{border-bottom:2px solid #222}
 #hand .dot{width:8px;height:8px}
 #hand .ok{box-shadow:0 0 16px #f6c945;transform:translateY(-6px)}
 #hand .sel{outline:4px solid #22c55e;transform:translateY(-10px)}
@@ -27,7 +26,7 @@ p{margin:5px}
 </style></head><body>
 <p>🤖 <span id="compCount"></span></p>
 <div id="compHand"></div>
-<div id="board"></div>
+<div id="board"><div id="snake"></div></div>
 <p id="msg"></p>
 <p>👑 <span id="myCount"></span> &nbsp; البنك: <b id="boneCount"></b></p>
 <div id="hand"></div>
@@ -49,27 +48,37 @@ else turn='me';
 draw();if(turn=='comp')setTimeout(compPlay,1100)}
 function ends(){return chain.length?[chain[0][0],chain[chain.length-1][1]]:[null,null]}
 function canPlay(t){if(!chain.length)return true;let e=ends();return t.includes(e[0])||t.includes(e[1])}
-function tileHTML(t,rev,ghostSide){
-let v=rev?[t[1],t[0]]:t;
-let cls='tile '+(t[0]==t[1]?'vTile':'hTile')+(ghostSide?' ghost':'');
-let click=ghostSide?` onclick="putMe('${ghostSide}')"`:'';
-return `<div class="${cls}"${click}>${half(v[0])}${half(v[1])}<span class="pin"></span></div>`}
 function boardHTML(){
 let items=chain.map(t=>({t:t,g:null}));
 if(pending!==null&&chain.length){
 let t=me[pending],e=ends();
 if(t.includes(e[0]))items.unshift({t:t[1]==e[0]?t:[t[1],t[0]],g:'L'});
 if(t.includes(e[1]))items.push({t:t[0]==e[1]?t:[t[1],t[0]],g:'R'})}
-let per=6,rows=[];
-for(let i=0;i<items.length;i+=per)rows.push(items.slice(i,i+per));
-return rows.map((row,r)=>{
-let rev=r%2==1;
-let cells=row.map((it,i)=>{
-let col=rev?(per-i):(i+1);
-return `<div style="grid-row:1;grid-column:${col}">${tileHTML(it.t,rev,it.g)}</div>`}).join('');
-return `<div class="bRow">${cells}</div>`}).join('')}
+let html='',row=0,pos=0,dir=1;
+items.forEach(it=>{
+let t=it.t,left,top,w,h,cls,v=t;
+if(pos<5){
+let cx=dir==1?52+pos*52:260-pos*52;
+let cy=26+row*52;
+if(t[0]==t[1]){w=26;h=52;left=cx-13;top=cy-26;cls='vTile'}
+else{w=52;h=26;left=cx-26;top=cy-13;cls='hTile';if(dir==-1)v=[t[1],t[0]]}
+pos++;
+}else{
+w=26;h=52;cls='vTile';
+left=dir==1?286:0;
+top=26+row*52-13;
+row++;dir=-dir;pos=0;
+}
+let click=it.g?` onclick="putMe('${it.g}')"`:'';
+html+=`<div class="tile ${cls}${it.g?' ghost':''}"${click} style="left:${left}px;top:${top}px;width:${w}px;height:${h}px">${half(v[0])}${half(v[1])}<span class="pin"></span></div>`});
+let rows=row+1;
+snake.style.height=(rows*52+26)+'px';
+return html}
 function draw(){
-board.innerHTML=boardHTML();
+snake.innerHTML=boardHTML();
+let scale=Math.min(1.15,(board.clientWidth-8)/312);
+snake.style.transform=`scale(${scale})`;
+board.style.height=(parseFloat(snake.style.height)*scale+24)+'px';
 compHand.innerHTML=comp.map(()=>'<span class="back"></span>').join('');
 compCount.textContent='('+comp.length+')';myCount.textContent='('+me.length+')';boneCount.textContent=bone.length;
 hand.innerHTML=me.map((t,i)=>`<div class="tile ${pending===i?'sel':turn=='me'&&!over&&canPlay(t)?'ok':'no'}" onclick="playMe(${i})">${half(t[0])}${half(t[1])}<span class="pin"></span></div>`).join('');
