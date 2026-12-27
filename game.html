@@ -16,38 +16,52 @@
 .pin{position:absolute;top:50%;left:50%;width:7px;height:7px;background:#b8860b;border-radius:50%;transform:translate(-50%,-50%);z-index:2}
 .ghost{opacity:.6;border:3px dashed #f6c945;animation:glow .7s infinite alternate;z-index:3}
 @keyframes glow{from{box-shadow:0 0 4px #f6c945}to{box-shadow:0 0 22px #f6c945}}
-#hand,#compHand{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0;min-height:50px}
-#hand .tile,#compHand .tile{position:relative;width:40px;height:80px;display:flex;flex-direction:column}
-#compHand .tile{width:32px;height:64px;cursor:default}
-#hand .half:first-child,#compHand .half:first-child{border-bottom:2px solid #555}
+#hand,#topHand{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0;min-height:50px}
+#hand .tile,#topHand .tile{position:relative;width:40px;height:80px;display:flex;flex-direction:column}
+#topHand .tile{width:32px;height:64px;cursor:default}
+#hand .half:first-child,#topHand .half:first-child{border-bottom:2px solid #555}
 #hand .dot{width:9px;height:9px}
 #hand .c1 .dot{width:13px;height:13px}
 #hand .ok{box-shadow:0 0 18px #f6c945;transform:translateY(-6px)}
 #hand .sel{outline:4px solid #22c55e;transform:translateY(-10px)}
 #hand .no{opacity:.5}
-button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px 28px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px}
+.side{width:40px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.side .back{width:24px;height:36px}
+.side .tile{position:relative;width:28px;height:52px;display:flex;flex-direction:column;cursor:default}
+.side .half:first-child{border-bottom:2px solid #555}
+.sideLabel{font-size:13px;font-weight:bold;color:#ffe29a}
+button{background:linear-gradient(#ffe29a,#d4a017);border:0;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px}
 #msg{font-size:19px;min-height:26px;color:#ffe29a;font-weight:bold;margin:6px}
 .back{width:26px;height:42px;background:linear-gradient(145deg,#a8431f,#7c2d12);border:2px solid #f6c945;border-radius:7px;display:inline-block;margin:2px}
 p{margin:5px}
 .score{background:#0006;border:2px solid #f6c945;border-radius:20px;padding:3px 14px;font-weight:bold;color:#ffe29a}
 #timer{font-size:20px;font-weight:bold;color:#fff;background:#b91c1c;border-radius:50%;width:44px;height:44px;line-height:44px;display:none;margin:auto}
-#soundBtn{padding:8px 14px;font-size:18px}
+#soundBtn,#gameBtn{padding:8px 14px;font-size:18px}
+.turnGlow{text-shadow:0 0 12px #f6c945;color:#f6c945}
 </style></head><body>
-<p>🤖 <span id="compCount"></span> <span class="score" id="compScore">0 / 101</span></p>
-<div id="compHand"></div>
+<p id="topLabel">🤖 <span id="topCount"></span> <span class="score" id="topScore">0 / 101</span></p>
+<div id="topHand"></div>
 <div id="wrap">
+<div class="side" id="leftSide" style="display:none"><div class="sideLabel" id="leftLabel">⬅️</div><div id="leftHand"></div></div>
 <div id="bank" onclick="drawTile()"><span id="bankPile"></span><div id="boneCount">14</div></div>
 <div id="board"><div id="snake"></div></div>
+<div class="side" id="rightSide" style="display:none"><div class="sideLabel" id="rightLabel">➡️</div><div id="rightHand"></div></div>
 </div>
 <p id="msg"></p>
 <div id="timer">30</div>
-<p>👑 <span id="myCount"></span> <span class="score" id="myScore">0 / 101</span> <button id="soundBtn" onclick="toggleTimerSound()">🔊</button></p>
+<p id="myLabel">👑 <span id="myCount"></span> <span class="score" id="myScore">0 / 101</span> <button id="soundBtn" onclick="toggleTimerSound()">🔊</button><button id="gameBtn" onclick="toggleGameSound()">🎵</button></p>
 <div id="hand"></div>
-<button id="mainBtn" onclick="mainAction()">بداية الدور ▶️</button>
+<div id="modeBtns">
+<button onclick="setMode('2')">2 لاعب 👥</button>
+<button onclick="setMode('team')">4 فرق 🤝</button>
+<button onclick="setMode('solo')">4 فردي 👑</button>
+</div>
+<button id="mainBtn" onclick="mainAction()" style="display:none">بداية الدور ▶️</button>
 <script>
-let me=[],comp=[],bone=[],chain=[],placed=[],leftEnd=null,rightEnd=null,turn='me',passes=0,over=true,pending=null;
-let myTotal=0,compTotal=0,reveal=false,state='wait',timeLeft=30,timerInt=null;
-let timerSound=true,audioCtx=null;
+let hands=[[],[]],bone=[],chain=[],placed=[],leftEnd=null,rightEnd=null,turn=0,passes=0,over=true,pending=null;
+let mode='2',N=2,scores=[0,0,0,0],teamScores=[0,0],lastWinner=null;
+let reveal=false,state='wait',timeLeft=30,timerInt=null;
+let timerSound=true,gameSound=true,audioCtx=null;
 function beep(freq,dur,type,vol){
 try{
 audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
@@ -56,11 +70,13 @@ o.type=type||'sine';o.frequency.value=freq;
 g.gain.setValueAtTime(vol||.2,audioCtx.currentTime);
 g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
 o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
-function sndPlace(){beep(160,.12,'square',.25);setTimeout(()=>beep(90,.1,'square',.2),40)}
-function sndDraw(){beep(500,.08,'sine',.15);setTimeout(()=>beep(750,.1,'sine',.15),70)}
+function sndPlace(){if(!gameSound)return;beep(340,.07,'sine',.3);setTimeout(()=>beep(190,.09,'sine',.25),35)}
+function sndDraw(){if(!gameSound)return;beep(500,.08,'sine',.15);setTimeout(()=>beep(750,.1,'sine',.15),70)}
 function sndTick(){if(timerSound)beep(1000,.07,'sine',.18)}
 function toggleTimerSound(){timerSound=!timerSound;soundBtn.textContent=timerSound?'🔊':'🔇'}
+function toggleGameSound(){gameSound=!gameSound;gameBtn.textContent=gameSound?'🎵':'🔕'}
 const PIPS={0:[],1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const NAMES=['أنت 👑','اليمين ➡️','اللي فوق 🤖','الشمال ⬅️'];
 function half(n){let h='';for(let i=1;i<=9;i++)h+=PIPS[n].includes(i)?'<span class="dot"></span>':'<span></span>';return `<div class="half c${n}">${h}</div>`}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function rowY(seg){return 26+seg*52}
@@ -74,29 +90,39 @@ return{v:isLeft?[out,conn]:[conn,out],left:cx-13,top:cy-26,w:26,h:52,cls:'vTile'
 let cx=end.x+end.dir*need/2,cy=rowY(end.seg);
 if(isDouble)return{v:[conn,out],left:cx-13,top:cy-26,w:26,h:52,cls:'vTile',newEnd:{x:edgeX,seg:end.seg,dir:end.dir}};
 return{v:end.dir==1?[conn,out]:[out,conn],left:cx-26,top:cy-13,w:52,h:26,cls:'hTile',newEnd:{x:edgeX,seg:end.seg,dir:end.dir}}}
-function mainAction(){if(state=='gameover'){myTotal=0;compTotal=0}startRound()}
+function setMode(m){
+mode=m;N=m=='2'?2:4;scores=[0,0,0,0];teamScores=[0,0];lastWinner=null;
+modeBtns.style.display='none';startRound()}
+function mainAction(){if(state=='gameover'){scores=[0,0,0,0];teamScores=[0,0];lastWinner=null}startRound()}
 function startRound(){
 let all=[];for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)all.push([i,j]);
-shuffle(all);me=all.slice(0,7);comp=all.slice(7,14);bone=all.slice(14);chain=[];placed=[];passes=0;over=false;pending=null;reveal=false;state='playing';msg.textContent='';
-mainBtn.style.display='none';
-let best=null,who=null;
-me.forEach(t=>{if(t[0]==t[1]&&(!best||t[0]>best[0])){best=t;who='me'}});
-comp.forEach(t=>{if(t[0]==t[1]&&(!best||t[0]>best[0])){best=t;who='comp'}});
-if(best){chain=[best];(who=='me'?me:comp).splice((who=='me'?me:comp).indexOf(best),1);turn=who=='me'?'comp':'me';
+shuffle(all);hands=[];for(let p=0;p<N;p++)hands.push(all.slice(p*7,p*7+7));
+bone=all.slice(N*7);chain=[];placed=[];passes=0;over=false;pending=null;reveal=false;state='playing';msg.textContent='';
+mainBtn.style.display='none';modeBtns.style.display='none';
+if(lastWinner!==null){turn=lastWinner;draw();
+if(turn!=0)setTimeout(()=>compPlay(turn),1100);else startTimer();return}
+let best=null,who=0;
+hands.forEach((h,p)=>h.forEach(t=>{if(t[0]==t[1]&&(!best||t[0]>best[0])){best=t;who=p}}));
+if(best){chain=[best];hands[who].splice(hands[who].indexOf(best),1);
 placed.push({v:best,left:169,top:rowY(2)-26,w:26,h:52,cls:'vTile'});
-leftEnd={x:169,seg:2,dir:-1};rightEnd={x:195,seg:2,dir:1}}
-else turn='me';
+leftEnd={x:169,seg:2,dir:-1};rightEnd={x:195,seg:2,dir:1};turn=(who+1)%N}
+else turn=0;
 draw();
-if(turn=='comp')setTimeout(compPlay,1100);else startTimer()}
+if(turn!=0)setTimeout(()=>compPlay(turn),1100);else startTimer()}
 function ends(){return chain.length?[chain[0][0],chain[chain.length-1][1]]:[null,null]}
 function canPlay(t){if(!chain.length)return true;let e=ends();return t.includes(e[0])||t.includes(e[1])}
 function tileDiv(p,ghostSide){
 let click=ghostSide?` onclick="putMe('${ghostSide}')"`:'';
 return `<div class="tile ${p.cls}${ghostSide?' ghost':''}"${click} style="left:${p.left}px;top:${p.top}px;width:${p.w}px;height:${p.h}px">${half(p.v[0])}${half(p.v[1])}<span class="pin"></span></div>`}
+function faceTiles(h){return h.map(t=>`<div class="tile">${half(t[0])}${half(t[1])}<span class="pin"></span></div>`).join('')}
+function backTiles(h){return h.map(()=>'<span class="back"></span>').join('')}
+function scoreOf(p){
+if(mode=='team')return teamScores[p%2==0?0:1];
+return scores[p]}
 function draw(){
 let html=placed.map(p=>tileDiv(p,null)).join('');
 if(pending!==null&&chain.length){
-let t=me[pending],e=ends();
+let t=hands[0][pending],e=ends();
 let outL=t[0]==e[0]?t[1]:t[0],outR=t[0]==e[1]?t[1]:t[0];
 html+=tileDiv(compute(leftEnd,e[0],outL,true),'L');
 html+=tileDiv(compute(rightEnd,e[1],outR,false),'R')}
@@ -104,77 +130,119 @@ snake.innerHTML=html;
 let scale=(board.clientWidth-14)/364;
 snake.style.transform=`scale(${scale})`;
 board.style.height=(286*scale+20)+'px';
+bank.style.display=N==2?'block':'none';
 bankPile.innerHTML=bone.slice(0,5).map(()=>'<span class="back"></span>').join('');
 boneCount.textContent=bone.length;
-compHand.innerHTML=reveal?comp.map(t=>`<div class="tile">${half(t[0])}${half(t[1])}<span class="pin"></span></div>`).join(''):comp.map(()=>'<span class="back"></span>').join('');
-compCount.textContent='('+comp.length+')';myCount.textContent='('+me.length+')';
-myScore.textContent=myTotal+' / 101';compScore.textContent=compTotal+' / 101';
-hand.innerHTML=me.map((t,i)=>`<div class="tile ${pending===i?'sel':turn=='me'&&!over&&canPlay(t)?'ok':'no'}" onclick="playMe(${i})">${half(t[0])}${half(t[1])}<span class="pin"></span></div>`).join('')}
-function place(handArr,i,side){
+let topP=N==2?1:2;
+topHand.innerHTML=reveal?faceTiles(hands[topP]):backTiles(hands[topP]);
+topCount.textContent='('+hands[topP].length+')';
+topScore.textContent=scoreOf(topP)+' / 101';
+topLabel.className=turn==topP&&!over?'turnGlow':'';
+rightSide.style.display=N==4?'flex':'none';
+leftSide.style.display=N==4?'flex':'none';
+if(N==4){
+rightHand.innerHTML=reveal?faceTiles(hands[1]):backTiles(hands[1]);
+leftHand.innerHTML=reveal?faceTiles(hands[3]):backTiles(hands[3]);
+rightLabel.innerHTML='➡️ ('+hands[1].length+')<br>'+scoreOf(1)+' / 101';
+leftLabel.innerHTML='⬅️ ('+hands[3].length+')<br>'+scoreOf(3)+' / 101';
+rightLabel.className='sideLabel'+(turn==1&&!over?' turnGlow':'');
+leftLabel.className='sideLabel'+(turn==3&&!over?' turnGlow':'')}
+myCount.textContent='('+hands[0].length+')';
+myScore.textContent=scoreOf(0)+' / 101';
+myLabel.className=turn==0&&!over?'turnGlow':'';
+hand.innerHTML=hands[0].map((t,i)=>`<div class="tile ${pending===i?'sel':turn==0&&!over&&canPlay(t)?'ok':'no'}" onclick="playMe(${i})">${half(t[0])}${half(t[1])}<span class="pin"></span></div>`).join('')}
+function place(p,i,side){
 sndPlace();
-let t=handArr.splice(i,1)[0];
-if(!chain.length){chain=[t];placed.push({v:t,left:156,top:rowY(2)-13,w:52,h:26,cls:'hTile'});
-leftEnd={x:156,seg:2,dir:-1};rightEnd={x:208,seg:2,dir:1};return}
+let t=hands[p].splice(i,1)[0];
+if(!chain.length){
+if(t[0]==t[1]){chain=[t];placed.push({v:t,left:169,top:rowY(2)-26,w:26,h:52,cls:'vTile'});
+leftEnd={x:169,seg:2,dir:-1};rightEnd={x:195,seg:2,dir:1}}
+else{chain=[t];placed.push({v:t,left:156,top:rowY(2)-13,w:52,h:26,cls:'hTile'});
+leftEnd={x:156,seg:2,dir:-1};rightEnd={x:208,seg:2,dir:1}}
+return}
 let e=ends();
-if(side=='L'){let out=t[0]==e[0]?t[1]:t[0];let p=compute(leftEnd,e[0],out,true);placed.push(p);leftEnd=p.newEnd;chain.unshift([out,e[0]])}
-else{let out=t[0]==e[1]?t[1]:t[0];let p=compute(rightEnd,e[1],out,false);placed.push(p);rightEnd=p.newEnd;chain.push([e[1],out])}}
+if(side=='L'){let out=t[0]==e[0]?t[1]:t[0];let q=compute(leftEnd,e[0],out,true);placed.push(q);leftEnd=q.newEnd;chain.unshift([out,e[0]])}
+else{let out=t[0]==e[1]?t[1]:t[0];let q=compute(rightEnd,e[1],out,false);placed.push(q);rightEnd=q.newEnd;chain.push([e[1],out])}}
 function playMe(i){
-if(over||turn!='me')return;
-let t=me[i];if(!canPlay(t))return;
-if(!chain.length){place(me,i,'R');afterMove('me');return}
+if(over||turn!=0)return;
+let t=hands[0][i];if(!canPlay(t))return;
+if(!chain.length){place(0,i,'R');afterMove(0);return}
 let e=ends(),canL=t.includes(e[0]),canR=t.includes(e[1]);
 if(canL&&canR&&e[0]!=e[1]){pending=pending===i?null:i;draw();return}
-place(me,i,canL&&!canR?'L':'R');afterMove('me')}
-function putMe(side){let i=pending;pending=null;place(me,i,side);afterMove('me')}
+place(0,i,canL&&!canR?'L':'R');afterMove(0)}
+function putMe(side){let i=pending;pending=null;place(0,i,side);afterMove(0)}
 function drawTile(){
-if(over||turn!='me'||!bone.length||me.some(canPlay))return;
-sndDraw();me.push(bone.pop());draw();
-if(!me.some(canPlay)&&!bone.length){stopTimer();passes++;turn='comp';draw();setTimeout(compPlay,1000);checkEnd()}}
+if(over||turn!=0||!bone.length||hands[0].some(canPlay))return;
+sndDraw();hands[0].push(bone.pop());draw();
+if(!hands[0].some(canPlay)&&!bone.length){stopTimer();passes++;nextTurn()}}
 function autoPlayMe(){
-if(over||turn!='me')return;
+if(over||turn!=0)return;
 pending=null;
-while(!me.some(canPlay)&&bone.length){sndDraw();me.push(bone.pop())}
-let i=me.findIndex(canPlay);
-if(i<0){passes++;turn='comp';draw();if(!checkEnd())setTimeout(compPlay,1000);return}
-let e=ends(),t=me[i];
-place(me,i,chain.length&&t.includes(e[0])&&!t.includes(e[1])?'L':'R');
-afterMove('me')}
+while(!hands[0].some(canPlay)&&bone.length){sndDraw();hands[0].push(bone.pop())}
+let i=hands[0].findIndex(canPlay);
+if(i<0){passes++;draw();nextTurn();return}
+let e=ends(),t=hands[0][i];
+place(0,i,chain.length&&t.includes(e[0])&&!t.includes(e[1])?'L':'R');
+afterMove(0)}
 function startTimer(){
 stopTimer();timeLeft=30;timer.textContent=timeLeft;timer.style.display='block';
 timerInt=setInterval(()=>{timeLeft--;timer.textContent=timeLeft;
 if(timeLeft<=5&&timeLeft>0)sndTick();
 if(timeLeft<=0){stopTimer();autoPlayMe()}},1000)}
 function stopTimer(){clearInterval(timerInt);timer.style.display='none'}
-function compPlay(){
-if(over)return;
-let i=comp.findIndex(canPlay);
-while(i<0&&bone.length){sndDraw();comp.push(bone.pop());i=comp.findIndex(canPlay)}
-if(i<0){passes++;turn='me';draw();if(!checkEnd())startTimer();return}
-let e=ends(),t=comp[i];
-place(comp,i,chain.length&&t.includes(e[0])&&!t.includes(e[1])?'L':'R');
-afterMove('comp')}
-function afterMove(who){
-passes=0;stopTimer();draw();
+function compPlay(p){
+if(over||turn!=p)return;
+let i=hands[p].findIndex(canPlay);
+while(i<0&&bone.length){sndDraw();hands[p].push(bone.pop());i=hands[p].findIndex(canPlay)}
+if(i<0){passes++;draw();nextTurn();return}
+if(!chain.length){
+i=0;hands[p].forEach((t,j)=>{if(t[0]+t[1]>hands[p][i][0]+hands[p][i][1])i=j});
+place(p,i,'R');afterMove(p);return}
+let e=ends(),t=hands[p][i];
+place(p,i,t.includes(e[0])&&!t.includes(e[1])?'L':'R');
+afterMove(p)}
+function nextTurn(){
 if(checkEnd())return;
-turn=who=='me'?'comp':'me';draw();
-if(turn=='comp')setTimeout(compPlay,1100);else startTimer()}
+turn=(turn+1)%N;draw();
+if(turn!=0)setTimeout(()=>compPlay(turn),1100);else startTimer()}
+function afterMove(p){
+passes=0;stopTimer();draw();
+turn=p;nextTurn()}
 function pips(h){return h.reduce((s,t)=>s+t[0]+t[1],0)}
 function endRound(winner,points,text){
-over=true;reveal=true;stopTimer();
-if(winner=='me')myTotal+=points;else if(winner=='comp')compTotal+=points;
-if(myTotal>=101||compTotal>=101){
+over=true;reveal=true;stopTimer();lastWinner=winner;
+if(mode=='team'){if(winner!==null)teamScores[winner%2==0?0:1]+=points}
+else if(winner!==null)scores[winner]+=points;
+let gameWinner=null;
+if(mode=='team'){if(teamScores[0]>=101)gameWinner=0;else if(teamScores[1]>=101)gameWinner=1}
+else{for(let p=0;p<N;p++)if(scores[p]>=101)gameWinner=p}
+if(gameWinner!==null){
 state='gameover';
-msg.textContent=(myTotal>=101?'🏆 كسبت الجيم يا شريكي! ':'🤖 الكمبيوتر كسب الجيم ')+myTotal+' - '+compTotal;
-mainBtn.textContent='جيم جديد 🔄'}
+msg.textContent=mode=='team'?(gameWinner==0?'🏆 فريقك كسب الجيم يا شريكي! ':'🤖 الفريق التاني كسب الجيم ')+teamScores[0]+' - '+teamScores[1]
+:(gameWinner==0?'🏆 كسبت الجيم يا شريكي! ':'🤖 '+NAMES[gameWinner]+' كسب الجيم ');
+mainBtn.textContent='جيم جديد 🔄';modeBtns.style.display='block'}
 else{state='wait';msg.textContent=text;mainBtn.textContent='بداية الدور اللي بعده ▶️'}
 mainBtn.style.display='inline-block';draw()}
 function checkEnd(){
-if(me.length==0){endRound('me',pips(comp),'🎉 كسبت الدور وخدت '+pips(comp)+' نقطة');return true}
-if(comp.length==0){endRound('comp',pips(me),'🤖 الكمبيوتر كسب الدور وخد '+pips(me)+' نقطة');return true}
-if(passes>=2){let a=pips(me),b=pips(comp);
-if(a<b)endRound('me',b-a,'🎉 قفلت وكسبت وخدت '+(b-a)+' نقطة');
-else if(b<a)endRound('comp',a-b,'🤖 قفلت والكمبيوتر كسب وخد '+(a-b)+' نقطة');
-else endRound(null,0,'تعادل 🤝');
+for(let p=0;p<N;p++)if(hands[p].length==0){
+let pts=0;
+if(mode=='team'){let opp=p%2==0?[1,3]:[0,2];pts=pips(hands[opp[0]])+pips(hands[opp[1]])}
+else for(let q=0;q<N;q++)if(q!=p)pts+=pips(hands[q]);
+endRound(p,pts,(p==0?'🎉 كسبت الدور':'🤖 '+NAMES[p]+' كسب الدور')+' وخد '+pts+' نقطة');
+return true}
+if(passes>=N){
+if(mode=='team'){
+let a=pips(hands[0])+pips(hands[2]),b=pips(hands[1])+pips(hands[3]);
+if(a==b){endRound(null,0,'تعادل 🤝');return true}
+let w=a<b?(pips(hands[0])<=pips(hands[2])?0:2):(pips(hands[1])<=pips(hands[3])?1:3);
+endRound(w,Math.abs(b-a),'🎉 قفلت، '+(a<b?'فريقك':'الفريق التاني')+' كسب وخد '+Math.abs(b-a)+' نقطة');
+return true}
+let w=0;for(let p=1;p<N;p++)if(pips(hands[p])<pips(hands[w]))w=p;
+let tied=hands.filter(h=>pips(h)==pips(hands[w])).length>1;
+if(tied){endRound(null,0,'تعادل 🤝');return true}
+let pts=0;for(let q=0;q<N;q++)if(q!=w)pts+=pips(hands[q]);
+pts-=pips(hands[w]);
+endRound(w,pts,'🎉 قفلت، '+(w==0?'أنت كسبت':NAMES[w]+' كسب')+' وخد '+pts+' نقطة');
 return true}
 return false}
 draw();
